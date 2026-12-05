@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firma email GoMutuo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#DFFF51;--ink:#2A2A2C;--bg:#F6F7F2;--card:#FFFFFF;--line:#E3E5DA;--mute:#6B6D66;--soft:#EEF0E6;--ok:#2E7D4F;--warn:#B26A00;
+  --f:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#F1F2EC;--bg:#1B1C1A;--card:#242522;--line:#383A35;--mute:#A3A59C;--soft:#2C2E2A;--ok:#6FCF97;--warn:#F2B35A;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#F1F2EC;--bg:#1B1C1A;--card:#242522;--line:#383A35;--mute:#A3A59C;--soft:#2C2E2A;--ok:#6FCF97;--warn:#F2B35A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5}
+.band{background:var(--lime);color:#2A2A2C}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.band .wrap{padding-block:22px 20px}
+.band img{height:28px;display:block;margin-bottom:12px}
+.band h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.15}
+.band p{margin:6px 0 0;max-width:70ch;opacity:.8}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:20px auto 48px}
+@media (min-width:980px){.grid{grid-template-columns:440px minmax(0,1fr);align-items:start}.form{position:sticky;top:16px}}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.btns{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+.btns legend{padding:0;margin-bottom:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:grid;gap:2px}
+.btnrow{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1.25fr);gap:6px;align-items:center}
+.btnrow input[type=text],.btnrow input[type=url]{font-size:13px;padding:7px 9px;min-width:0}
+.btnrow:has(input[type=checkbox]:not(:checked)) :is(input[type=text],input[type=url],.sw){opacity:.45}
+@media (max-width:520px){.btnrow{grid-template-columns:auto auto minmax(0,1fr)}.btnrow input[type=url]{grid-column:3}}
+.sw{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=range]{accent-color:#2A2A2C;width:100%}
+input[type=file]{font:inherit;font-size:13px;color:var(--ink)}
+select,input[type=text],input[type=email],input[type=tel],input[type=url]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-transform:none;letter-spacing:0;font-weight:500}
+input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--mute);font-weight:500;text-transform:none;letter-spacing:0}
+h2{font-size:17px;margin:0 0 10px;font-weight:800}
+.stage{background:#fff;border-radius:12px;padding:28px 22px;border:1px solid var(--line);overflow-x:auto}
+.stage .mail{color:#2A2A2C;font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+button.primary{background:var(--lime);color:#2A2A2C;border-color:var(--lime)}
+.msg{font-size:13px;font-weight:600;color:var(--ok);min-height:20px;margin-top:8px}
+.warnbox{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.warnbox b{color:var(--warn)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{padding:6px 12px;font-size:13px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.how{display:grid;gap:10px}
+.how table{border-collapse:collapse;font-size:13.5px;width:100%}
+.how td,.how th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.how th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+code{overflow-wrap:anywhere;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <img src="logotipo.png" alt="GoMutuo">
+  <h1>Firma email</h1>
+  <p>Compila i campi, controlla l'anteprima, premi «Copia firma» e incollala nelle impostazioni della tua casella.</p>
+</div></header>
+
+<main class="wrap grid">
+  <form class="box form" id="f" autocomplete="off">
+    <h2>I tuoi dati</h2>
+    <label>Nome e cognome<input type="text" name="nome" value="" placeholder="Nome Cognome"></label>
+    <label>Ruolo<input type="text" name="ruolo" value="Consulente mutui"></label>
+    <label>Email<input type="email" name="email" value="" placeholder="nome@gomutuo.it"></label>
+    <label>Cellulare <span class="hint">facoltativo: vuoto, non compare</span><input type="tel" name="tel" value="" placeholder="+39 333 123 4567"></label>
+    <label>WhatsApp <span class="hint">di default il numero aziendale</span><input type="tel" name="wa" value="+39 351 868 1491"></label>
+    <label class="check"><input type="checkbox" name="anim" checked> Logo animato (GIF)</label>
+    <fieldset class="btns">
+      <legend>Foto <span class="hint">ritagliata nel parallelogramma del logo GoMutuo</span></legend>
+      <label class="check"><input type="checkbox" name="foto_on"> Mostra la foto</label>
+      <input type="file" id="foto_file" accept="image/*" aria-label="Scegli la foto">
+      <label>Posizione<select name="foto_pos"><option value="destra">A destra</option><option value="sinistra">A sinistra, al posto del logo Go</option></select></label>
+      <div class="duo">
+        <label>Zoom<input type="range" name="foto_zoom" min="100" max="250" value="100"></label>
+        <label>Inquadratura ↕<input type="range" name="foto_y" min="0" max="100" value="25"></label>
+      </div>
+      <label>Indirizzo della foto <span class="hint" id="foto_hint">vuoto: si usa il file nella cartella delle immagini</span><input type="url" name="foto_url" placeholder="https://…"></label>
+      <button type="button" id="scaricafoto">Scarica la foto ritagliata</button>
+    </fieldset>
+    <fieldset class="btns">
+      <legend>Pulsanti <span class="hint">spunta quelli da mostrare; testo e link si cambiano a fianco</span></legend>
+      <div class="btnrow"><input type="checkbox" name="b1_on" checked aria-label="Mostra pulsante 1"><span class="sw" style="background:#DFFF51;border-color:#DFFF51" title="Lime"></span><input type="text" name="b1_txt" value="Simula il tuo mutuo →" aria-label="Testo pulsante 1"><input type="url" name="b1_url" value="https://www.gomutuo.it/simulazione-avanzata" aria-label="Link pulsante 1"></div>
+      <div class="btnrow"><input type="checkbox" name="b2_on" checked aria-label="Mostra pulsante 2"><span class="sw" style="background:#2A2A2C;border-color:#2A2A2C" title="Scuro"></span><input type="text" name="b2_txt" value="Scrivici su WhatsApp" aria-label="Testo pulsante 2"><input type="url" name="b2_url" value="https://wa.me/393518681491" aria-label="Link pulsante 2"></div>
+      <div class="btnrow"><input type="checkbox" name="b3_on" checked aria-label="Mostra pulsante 3"><span class="sw" title="Bordo"></span><input type="text" name="b3_txt" value="Guide al mutuo" aria-label="Testo pulsante 3"><input type="url" name="b3_url" value="https://blog.gomutuo.it/" aria-label="Link pulsante 3"></div>
+      <div class="btnrow"><input type="checkbox" name="b4_on" aria-label="Mostra pulsante 4"><span class="sw" title="Bordo"></span><input type="text" name="b4_txt" value="Prenota una consulenza" aria-label="Testo pulsante 4"><input type="url" name="b4_url" value="https://www.gomutuo.it/" aria-label="Link pulsante 4"></div>
+      <span class="hint">Sui link di gomutuo.it si aggiungono da soli i parametri UTM della firma.</span>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="oam" checked> Riga OAM e badge di verifica</label>
+    <label>Indirizzo delle immagini <span class="hint">la cartella pubblica dove stanno i file di <code>assets/</code></span><input type="url" name="base" value="https://dario-rossi-gogo-credit.github.io/gomutuo-firma/"></label>
+  </form>
+
+  <div class="stack">
+    <section class="box">
+      <h2>Anteprima</h2>
+      <div class="stage">
+        <p class="mail">Buongiorno Marco,<br>le invio in allegato il riepilogo della simulazione. Resto a disposizione.<br><br>Un saluto,</p>
+        <div id="anteprima"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copia">Copia firma</button>
+        <button type="button" id="copiahtml">Copia codice HTML</button>
+        <button type="button" id="scarica">Scarica .html</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="warnbox" id="avviso"></div>
+    </section>
+
+    <section class="box how">
+      <h2>Come installarla</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-t="gmail">Gmail</button>
+        <button type="button" role="tab" aria-selected="false" data-t="outlook">Outlook</button>
+        <button type="button" role="tab" aria-selected="false" data-t="apple">Apple Mail</button>
+      </div>
+      <div data-p="gmail"><ol>
+        <li>Premi <b>Copia firma</b>.</li>
+        <li>Gmail → rotella → <b>Visualizza tutte le impostazioni</b> → scheda Generali → <b>Firma</b> → Crea nuova.</li>
+        <li>Clic nel riquadro della firma, <b>⌘V</b> (Ctrl+V su Windows). Le immagini compaiono subito.</li>
+        <li>Sotto, in «Impostazioni predefinite firma», sceglila per i nuovi messaggi e le risposte. <b>Salva modifiche</b> in fondo alla pagina.</li>
+      </ol></div>
+      <div data-p="outlook" hidden><ol>
+        <li>Premi <b>Copia firma</b>.</li>
+        <li>Outlook web o nuovo Outlook: Impostazioni → Account → <b>Firme</b> → Nuova firma. Outlook classico: File → Opzioni → Posta → Firme.</li>
+        <li>Incolla nel riquadro e salva; impostala come predefinita per nuovi messaggi e risposte.</li>
+        <li>Outlook classico per Windows mostra solo il primo fotogramma delle GIF: per questo il primo fotogramma è sempre il logo completo.</li>
+      </ol></div>
+      <div data-p="apple" hidden><ol>
+        <li>Premi <b>Copia firma</b>.</li>
+        <li>Mail → Impostazioni → <b>Firme</b> → «+» sull'account → scrivi un nome.</li>
+        <li><b>Togli la spunta</b> a «Usa sempre il mio font di default», poi incolla nel riquadro a destra.</li>
+        <li>Se le immagini appaiono come punti di domanda chiudi e riapri Mail: le scarica alla prima apertura.</li>
+      </ol></div>
+      <table>
+        <tr><th>Come funziona</th><th>Perché</th></tr>
+        <tr><td>Tabelle HTML con stili in linea, nessun CSS esterno, nessuno script</td><td>È l'unico HTML che Gmail, Outlook e Apple Mail lasciano passare intatto: niente filtri anti-spam</td></tr>
+        <tr><td>Animazione = GIF ospitata su gomutuo.it</td><td>Nei client email non gira codice: si muove solo un'immagine animata. Dominio aziendale = immagini mostrate e buona reputazione</td></tr>
+        <tr><td>Immagini a doppia risoluzione, mostrate a metà</td><td>Nitide sugli schermi Retina e sui telefoni</td></tr>
+        <tr><td>Primo fotogramma = logo completo</td><td>Outlook per Windows mostra solo quello</td></tr>
+        <tr><td>Link con <code>utm_source=firma_email</code></td><td>I clic dalle firme si leggono nelle analisi delle lead, per persona (<code>utm_content</code>)</td></tr>
+        <tr><td>Nessun pixel di tracciamento</td><td>Non peggiora la consegna delle email</td></tr>
+      </table>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const form = $('#f');
+const SITO = 'https://www.gomutuo.it/';
+const BLOG = 'https://blog.gomutuo.it/';
+const OAM_URL = 'https://www.organismo-am.it/b/0/14793670960/2e363f57-8edc-4ad8-97ac-a76d39aa244f/g.html';
+const FONT = "'Plus Jakarta Sans',Arial,Helvetica,sans-serif";
+const INK = '#2A2A2C', MUTE = '#6B6D66', LIME = '#DFFF51', LINE = '#E3E5DA';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const cifre = s => String(s||'').replace(/[^\d+]/g,'');
+
+function dati(){
+  const d = Object.fromEntries(new FormData(form));
+  ['anim','oam'].forEach(k => d[k] = form.elements[k].checked);
+  // pulsanti: stile fisso per posizione (1 lime, 2 scuro, 3-4 bordo); visibili solo se spuntati, con testo e link
+  const STILI = [[LIME, INK, LIME], [INK, '#FFFFFF', INK], ['#FFFFFF', INK, INK], ['#FFFFFF', INK, INK]];
+  d.btn = [1,2,3,4].map((n, i) => ({on: form.elements['b'+n+'_on'].checked, txt: (d['b'+n+'_txt']||'').trim(), url: link(d['b'+n+'_url']), stile: STILI[i]}))
+    .filter(b => b.on && b.txt && b.url);
+  let b = (d.base||'').trim(); if (b && !b.endsWith('/')) b += '/';
+  d.base = b;
+  // foto: compare se spuntata e se c'è un'immagine caricata o un indirizzo scritto a mano
+  d.fotoFile = 'foto_' + (slug(d.nome) || 'gomutuo') + '.png';
+  d.fotoUrl = link(d.foto_url) || (b + d.fotoFile);
+  d.foto = form.elements.foto_on.checked && !!(fotoData || link(d.foto_url));
+  return d;
+}
+
+/* Foto nel parallelogramma del logo (stessa pendenza: 0,112 dell'altezza), con un'eco lime spostata in basso a destra.
+   I client email non sanno ritagliare con il CSS: la forma si «stampa» nell'immagine, su fondo bianco, a 2x. */
+const FOTO = {w: 88, h: 110, pw: 82, ph: 104, off: 6, pend: .112};
+let fotoImg = null, fotoData = '';
+function disegnaFoto(){
+  if (!fotoImg) { fotoData = ''; return; }
+  const k = 2, c = document.createElement('canvas'); c.width = FOTO.w * k; c.height = FOTO.h * k;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, c.width, c.height);
+  const pw = FOTO.pw * k, ph = FOTO.ph * k, s = ph * FOTO.pend, o = FOTO.off * k;
+  const forma = (x, y) => { g.beginPath(); g.moveTo(x + s, y); g.lineTo(x + pw, y); g.lineTo(x + pw - s, y + ph); g.lineTo(x, y + ph); g.closePath(); };
+  forma(o, o); g.fillStyle = LIME; g.fill();
+  g.save(); forma(0, 0); g.clip();
+  const zoom = +form.elements.foto_zoom.value / 100, v = +form.elements.foto_y.value / 100;
+  const sc = Math.max(pw / fotoImg.naturalWidth, ph / fotoImg.naturalHeight) * zoom;
+  const w = fotoImg.naturalWidth * sc, h = fotoImg.naturalHeight * sc;
+  g.drawImage(fotoImg, (pw - w) / 2, (ph - h) * v, w, h);
+  g.restore();
+  fotoData = c.toDataURL('image/png');
+}
+function caricaFoto(file){
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { fotoImg = im; form.elements.foto_on.checked = true; disegnaFoto(); aggiorna(); }; im.src = r.result; };
+  r.readAsDataURL(file);
+}
+function scaricaFoto(){
+  if (!fotoData) { avvisa('Prima scegli una foto.'); return; }
+  const a = document.createElement('a'); a.href = fotoData; a.download = dati().fotoFile; a.click();
+}
+
+// link scritto a mano: «gomutuo.it/x» diventa https://gomutuo.it/x; tel:, mailto: e https restano come sono
+function link(s){
+  s = String(s||'').trim(); if (!s) return '';
+  if (!/^(https?:|mailto:|tel:)/i.test(s)) s = 'https://' + s.replace(/^\/+/, '');
+  try { return new URL(s).toString(); } catch(e) { return ''; }
+}
+
+// UTM solo sui link del nostro dominio (sito e blog): sugli altri (WhatsApp, terzi) non servono
+function utm(url, d){
+  const u = new URL(url);
+  if (!/(^|\.)gomutuo\.it$/i.test(u.hostname)) return url;
+  u.searchParams.set('utm_source','firma_email'); u.searchParams.set('utm_medium','email');
+  u.searchParams.set('utm_content', slug(d.nome) || 'gomutuo');
+  return u.toString();
+}
+
+/* La firma: solo tabelle e stili in linea (regole dei client email). base = cartella delle immagini. */
+function firma(d, base, anteprima = false){
+  // la foto non sta in assets/: in anteprima è l'immagine ritagliata qui, nella firma vera il suo indirizzo pubblico
+  const fotoSrc = anteprima && fotoData ? fotoData : d.fotoUrl;
+  const fotoImgTag = `<img src="${esc(fotoSrc)}" width="${FOTO.w}" height="${FOTO.h}" alt="${esc(d.nome)}" style="display:block;border:0;outline:none;text-decoration:none;">`;
+  const fotoDx = d.foto && d.foto_pos !== 'sinistra', fotoSx = d.foto && d.foto_pos === 'sinistra';
+  const cols = 3;
+  const img =(f, w, h, alt, extra='') => `<img src="${base}${f}" width="${w}" height="${h}" alt="${esc(alt)}" style="display:block;border:0;outline:none;text-decoration:none;${extra}">`;
+  const a = (href, inner, st='') => `<a href="${esc(href)}" target="_blank" style="text-decoration:none;color:${INK};${st}">${inner}</a>`;
+  const riga = (icona, alt, href, testo, html) => `<tr><td style="padding:0 8px 6px 0;vertical-align:middle;width:22px">${a(href, img(icona,22,22,alt))}</td><td style="padding:0 0 6px 0;vertical-align:middle;font-family:${FONT};font-size:13px;line-height:18px;color:${INK}">${a(href, html || esc(testo))}</td></tr>`;
+  const wa = cifre(d.wa).replace(/^\+/,'');
+  const contatti = [
+    d.tel ? riga('ic_tel.png','Telefono','tel:'+cifre(d.tel), d.tel) : '',
+    // <wbr> dopo la @: su schermi stretti l'indirizzo può andare a capo invece di allargare la firma
+    d.email ? riga('ic_mail.png','Email','mailto:'+d.email, d.email, esc(d.email).replace('@','@<wbr>')) : '',
+    wa ? riga('ic_wa.png','WhatsApp','https://wa.me/'+wa, (d.wa||'') + ' · WhatsApp') : '',
+    riga('ic_web.png','Sito', utm(SITO,d), 'gomutuo.it'),
+  ].join('');
+  const logo = d.anim ? 'go_anim.gif' : 'go.png';
+  const nomeRiga = `<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse"><tr>
+      <td style="font-family:${FONT};font-size:18px;line-height:22px;font-weight:800;color:${INK};padding:0 6px 0 0">${esc(d.nome)}</td>
+      ${d.oam ? `<td style="vertical-align:middle">${img('medaglia-tick.png',16,16,'Verificato')}</td>` : ''}
+    </tr></table>`;
+  // ogni pulsante è una tabella align="left": su schermi stretti vanno a capo da soli (anche in Outlook)
+  const pill = (href, testo, bg, fg, bordo) => `<table align="left" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;margin:0 6px 6px 0"><tr><td bgcolor="${bg}" style="background:${bg};border:1px solid ${bordo};border-radius:999px;padding:6px 13px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;white-space:nowrap">${a(href, testo, `color:${fg};`)}</td></tr></table>`;
+  const cta = d.btn.length ? `<tr><td colspan="${cols}" style="padding:14px 0 0 0">
+      ${d.btn.map(b => pill(utm(b.url, d), esc(b.txt), ...b.stile)).join('\n      ')}
+    </td></tr>` : '';
+  const piede = `<tr><td colspan="${cols}" style="padding:14px 0 0 0;border-top:0"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;border-top:1px solid ${LINE}"><tr>
+      <td style="padding:12px 12px 0 0;vertical-align:middle;width:104px">${a(utm(SITO,d), img(d.anim?'logotipo_anim.gif':'logotipo.png',104,33,'GoMutuo'))}</td>
+      ${d.oam ? `<td style="padding:12px 10px 0 0;vertical-align:middle;font-family:${FONT};font-size:10.5px;line-height:14px;color:${MUTE}">GoMutuo è un servizio di GOGO MC SRL, mediatore creditizio iscritto all'OAM con il n.&nbsp;M690.</td>
+      <td style="padding:12px 0 0 0;vertical-align:middle;width:40px">${a(OAM_URL, img('oam-m690.png',40,40,'Iscrizione OAM M690'))}</td>` : '<td></td>'}
+    </tr></table></td></tr>`;
+
+  return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" bgcolor="#FFFFFF" style="border-collapse:collapse;width:100%;max-width:480px;background-color:#FFFFFF;font-family:${FONT};color:${INK}">
+  <tr>
+    ${fotoSx ? `<td style="vertical-align:top;padding:0 12px 0 0;width:${FOTO.w}px">${fotoImgTag}</td>`
+             : `<td style="vertical-align:top;padding:0 14px 0 0;width:72px">${a(utm(SITO,d), img(logo,72,72,'GoMutuo','border-radius:16px;'))}</td>`}
+    <td style="vertical-align:top;width:3px;padding:0" bgcolor="${LIME}"><div style="width:3px;font-size:1px;line-height:1px">&nbsp;</div></td>
+    <td style="vertical-align:top;padding:0 0 0 14px">
+      ${fotoDx ? `<table align="right" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse"><tr><td style="padding:0 0 8px 12px">${fotoImgTag}</td></tr></table>` : ''}
+      ${nomeRiga}
+      <div style="font-family:${FONT};font-size:13px;line-height:18px;color:${MUTE};padding:2px 0 10px 0">${esc(d.ruolo)}${d.ruolo?' · ':''}<b style="color:${INK};font-weight:700">GoMutuo</b></div>
+      <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse">${contatti}</table>
+    </td>
+  </tr>
+  ${cta}
+  ${piede}
+</table>`;
+}
+
+function locale(){ return location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
+
+function aggiorna(){
+  const d = dati();
+  // In anteprima, aperta dal disco o da localhost, le immagini arrivano dalla cartella assets/ accanto a questa pagina.
+  $('#anteprima').innerHTML = firma(d, locale() ? 'assets/' : d.base, true);
+  const html = firma(d, d.base);
+  $('#avviso').innerHTML = `<b>Prima di installarla:</b> le immagini devono stare online in <code>${esc(d.base)}</code> (i file della cartella <code>assets/</code>). Finché non ci sono, nelle email si vedono riquadri vuoti. Codice: ${html.length.toLocaleString('it-IT')} caratteri su 10.000 ammessi da Gmail.`
+    + (d.foto && !link(d.foto_url) ? `<br><b>Foto:</b> scarica la foto ritagliata e mettila online come <code>${esc(d.fotoUrl)}</code>, oppure scrivi tu l'indirizzo dove l'hai caricata.` : '');
+  $('#foto_hint').textContent = 'vuoto: ' + d.fotoFile + ' nella cartella delle immagini';
+}
+
+/* Copia: prima un evento «copy» sincrono dentro il clic (Chrome, Safari, Firefox, anche aperto come file),
+   che mette negli appunti esattamente questo HTML, senza stili della pagina; se non va, l'API moderna degli appunti. */
+function copiaNegliAppunti(html, testo, okMsg){
+  let fatto = false;
+  const h = e => { if (html) e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', testo); e.preventDefault(); fatto = true; };
+  document.addEventListener('copy', h);
+  try { document.execCommand('copy'); } catch(e) {}
+  document.removeEventListener('copy', h);
+  if (fatto) { avvisa(okMsg); return; }
+  const item = html ? [new ClipboardItem({'text/html': new Blob([html],{type:'text/html'}), 'text/plain': new Blob([testo],{type:'text/plain'})})] : null;
+  (item ? navigator.clipboard.write(item) : navigator.clipboard.writeText(testo))
+    .then(() => avvisa(okMsg))
+    .catch(() => avvisa('Copia non riuscita: usa «Scarica .html», aprilo e copia la firma da lì.'));
+}
+function copiaRich(){
+  const d = dati(), html = firma(d, d.base);
+  const testo = [d.nome, [d.ruolo,'GoMutuo'].filter(Boolean).join(' · '), d.tel, d.email, d.wa && ('WhatsApp '+d.wa), 'gomutuo.it'].filter(Boolean).join('\n');
+  copiaNegliAppunti(html, testo, 'Firma copiata: incollala nelle impostazioni della tua casella.');
+}
+function copiaHtml(){
+  const d = dati();
+  copiaNegliAppunti('', firma(d, d.base), 'Codice HTML copiato.');
+}
+function scarica(){
+  const d = dati();
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Firma ${esc(d.nome)}</title></head><body style="margin:24px;background:#fff">${firma(d, d.base)}</body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([doc],{type:'text/html'}));
+  a.download = 'firma_' + (slug(d.nome)||'gomutuo') + '.html'; a.click(); URL.revokeObjectURL(a.href);
+}
+function avvisa(t){ const m=$('#msg'); m.textContent=t; clearTimeout(avvisa.t); avvisa.t=setTimeout(()=>m.textContent='',4000); }
+
+form.addEventListener('input', e => { if (/^foto_(zoom|y)$/.test(e.target.name)) disegnaFoto(); aggiorna(); });
+$('#foto_file').addEventListener('change', e => caricaFoto(e.target.files[0]));
+$('#scaricafoto').onclick = scaricaFoto;
+$('#copia').onclick = copiaRich; $('#copiahtml').onclick = copiaHtml; $('#scarica').onclick = scarica;
+document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x===b));
+  document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
+});
+aggiorna();
+// generatore.html#solo: solo la firma su bianco (per le immagini di anteprima)
+if (location.hash === '#solo') { document.body.style.cssText = 'margin:0;padding:24px;background:#fff'; document.body.innerHTML = firma(dati(), dati().base, true); }
+</script>
+</body>
+</html>
