@@ -1,2 +1,2 @@
-Foto per le firme email, ritagliate a 176 x 220: nome_cognome.png.
-La pagina della firma mostra da sola tutti i PNG di questa cartella.
+Foto per le firme email, due per persona: <nome nell'email>_persona.png (144 x 144)
+e <nome nell'email>_marchio.png (176 x 220). La pagina della firma le mostra da sola.

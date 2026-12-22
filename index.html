@@ -727,19 +727,32 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .foto label:has(:focus-visible) { box-shadow: var(--rd-anello-focus); }
 .foto label:has(:disabled) { cursor: not-allowed; color: rgb(var(--rd-text-tertiary)); background: rgb(var(--rd-bg-disabled)); }
 .foto input { position: absolute; opacity: 0; pointer-events: none; }
-.foto .quadro { width: 64px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: var(--rd-raggio-sm); background: #fff; }
-.foto label:has(:disabled) .quadro, .foto .quadro--vuoto { background: none; }
-.foto .quadro img { width: 64px; height: 80px; display: block; }
+.foto .quadro { width: 64px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: var(--rd-raggio-sm); }
+.foto .quadro--persona { height: 72px; width: 72px; }
+.foto .quadro { margin: auto 0; }
+.foto .quadro img { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
 .foto .segno { position: absolute; top: var(--rd-spazio-8); right: var(--rd-spazio-8); display: none; }
 .foto label:has(:checked) .segno { display: inline-flex; }
 .foto .gm-scheletro--blocco { height: 132px; }
 #foto-stato:empty { display: none; }
+/* scelta dello stile: la firma vera, rimpicciolita */
+.stili { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 216px), 1fr)); gap: var(--rd-spazio-12); }
+.stili label { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rd-spazio-12); align-content: space-between; padding: var(--rd-spazio-12); border-radius: var(--rd-raggio-lg); background: rgb(var(--rd-bg-default)); box-shadow: inset 0 0 0 1px rgb(var(--rd-border-default)); cursor: pointer; transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out); }
+.stili label:hover { background: rgb(var(--rd-bg-subtle)); }
+.stili label:has(:checked) { background: rgb(var(--rd-bg-brand-subtle)); box-shadow: inset 0 0 0 2px rgb(var(--rd-border-brand)); }
+.stili label:has(:focus-visible) { box-shadow: var(--rd-anello-focus); }
+.stili input { position: absolute; opacity: 0; pointer-events: none; }
+.stili .mini { height: 112px; padding: var(--rd-spazio-8); border-radius: var(--rd-raggio-sm); background: #fff; overflow: hidden; pointer-events: none; }
+.stili .mini > div { width: 480px; zoom: .4; }
+.stili .nome { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
+.stili .segno { display: none; }
+.stili label:has(:checked) .segno { display: inline-flex; }
 /* pulsanti: spunta, testo, link */
 .puls { display: grid; grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--rd-spazio-8) var(--rd-spazio-12); align-items: center; }
 .puls + .puls { margin-top: var(--rd-spazio-12); }
 .puls__testa { display: contents; }
 .stile { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgb(var(--rd-border-inverse)); background: rgb(var(--rd-bg-default)); }
-.stile--lime { background: rgb(var(--rd-bg-brand)); } .stile--scuro { background: rgb(var(--rd-bg-inverse)); }
+.stile--lime { background: rgb(var(--rd-bg-brand)); } .stile--grigio { background: rgb(var(--rd-bg-muted)); }
 @media (max-width: 559px) { .puls { grid-template-columns: auto minmax(0, 1fr); } .puls .gm-campo[type=url] { grid-column: 2; } }
 details > summary { cursor: pointer; border-radius: var(--rd-raggio-sm); }
 details[open] > summary { margin-bottom: var(--rd-spazio-16); }
@@ -773,6 +786,14 @@ details[open] > summary { margin-bottom: var(--rd-spazio-16); }
 <main class="gm-cornice griglia">
   <form class="pila" id="f" autocomplete="off" novalidate>
     <section class="gm-pannello blocco">
+      <header><h2 class="gm-h6" id="t-stile">Stile</h2></header>
+      <div class="stili" role="radiogroup" aria-labelledby="t-stile">
+        <label><input type="radio" name="stile" value="persona" checked><span class="mini" inert aria-hidden="true"><div id="mini-persona"></div></span><span class="nome"><span><b class="gm-label-m">Persona</b><br><span class="gm-body-xs gm-secondario">La tua foto davanti</span></span><span class="segno gm-tondo gm-tondo--24 gm-tondo--brand"><svg aria-hidden="true"><use href="#i-spunta"/></svg></span></span></label>
+        <label><input type="radio" name="stile" value="marchio"><span class="mini" inert aria-hidden="true"><div id="mini-marchio"></div></span><span class="nome"><span><b class="gm-label-m">Marchio</b><br><span class="gm-body-xs gm-secondario">Il logo Go davanti</span></span><span class="segno gm-tondo gm-tondo--24 gm-tondo--brand"><svg aria-hidden="true"><use href="#i-spunta"/></svg></span></span></label>
+      </div>
+    </section>
+
+    <section class="gm-pannello blocco">
       <header><h2 class="gm-h6">I tuoi dati</h2></header>
       <div class="campi">
         <div><label class="gm-etichetta" for="nome">Nome e cognome</label><input class="gm-campo" type="text" id="nome" name="nome" value="" placeholder="Nome Cognome" aria-describedby="nome-err"><div class="gm-errore" id="nome-err" hidden><svg aria-hidden="true"><use href="#i-errore"/></svg><span>Scrivi nome e cognome.</span></div></div>
@@ -784,7 +805,7 @@ details[open] > summary { margin-bottom: var(--rd-spazio-16); }
     </section>
 
     <section class="gm-pannello blocco">
-      <header><h2 class="gm-h6" id="t-foto">La tua foto</h2><p class="gm-body-s gm-secondario">Se il nome coincide si sceglie da&nbsp;sola.</p></header>
+      <header><h2 class="gm-h6" id="t-foto">La tua foto</h2><p class="gm-body-s gm-secondario">Si sceglie da sola quando scrivi la tua&nbsp;email.</p></header>
       <div class="foto" id="galleria" role="radiogroup" aria-labelledby="t-foto" aria-busy="true"></div>
       <div id="foto-stato" role="status"></div>
       <div class="fila" id="posizione" hidden>
@@ -800,26 +821,28 @@ details[open] > summary { margin-bottom: var(--rd-spazio-16); }
       <header><h2 class="gm-h6">Pulsanti</h2><p class="gm-body-s gm-secondario">Spunta quelli da mostrare. Testo e link si cambiano a&nbsp;fianco.</p></header>
       <fieldset aria-label="Pulsanti della firma">
         <div class="puls">
-          <label class="gm-scelta" title="Stile: lime"><input type="checkbox" class="gm-spunta" name="b1_on" checked aria-label="Mostra il pulsante 1, stile lime"><span class="stile stile--lime" aria-hidden="true"></span></label>
-          <input class="gm-campo" type="text" name="b1_txt" value="Simula il tuo mutuo →" placeholder="Testo" aria-label="Testo del pulsante 1">
-          <input class="gm-campo" type="url" name="b1_url" value="https://www.gomutuo.it/simulazione-avanzata" placeholder="https://…" aria-label="Link del pulsante 1">
+          <label class="gm-scelta"><input type="checkbox" class="gm-spunta" name="b1_on" checked aria-label="Mostra il pulsante 1"><span class="stile stile--lime" id="st1" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b1_txt" value="Prenota una chiamata" placeholder="Testo" aria-label="Testo del pulsante 1">
+          <input class="gm-campo" type="url" name="b1_url" value="" placeholder="Incolla il tuo link" aria-label="Link del pulsante 1">
         </div>
         <div class="puls">
-          <label class="gm-scelta" title="Stile: scuro"><input type="checkbox" class="gm-spunta" name="b2_on" checked aria-label="Mostra il pulsante 2, stile scuro"><span class="stile stile--scuro" aria-hidden="true"></span></label>
+          <label class="gm-scelta"><input type="checkbox" class="gm-spunta" name="b2_on" checked aria-label="Mostra il pulsante 2"><span class="stile stile--grigio" id="st2" aria-hidden="true"></span></label>
           <input class="gm-campo" type="text" name="b2_txt" value="Scrivici su WhatsApp" placeholder="Testo" aria-label="Testo del pulsante 2">
           <input class="gm-campo" type="url" name="b2_url" value="https://wa.me/393518681491" placeholder="https://…" aria-label="Link del pulsante 2">
         </div>
         <div class="puls">
-          <label class="gm-scelta" title="Stile: bordo"><input type="checkbox" class="gm-spunta" name="b3_on" checked aria-label="Mostra il pulsante 3, stile bordo"><span class="stile stile--bordo" aria-hidden="true"></span></label>
-          <input class="gm-campo" type="text" name="b3_txt" value="Guide al mutuo" placeholder="Testo" aria-label="Testo del pulsante 3">
-          <input class="gm-campo" type="url" name="b3_url" value="https://blog.gomutuo.it/" placeholder="https://…" aria-label="Link del pulsante 3">
+          <label class="gm-scelta"><input type="checkbox" class="gm-spunta" name="b3_on" checked aria-label="Mostra il pulsante 3"><span class="stile stile--bordo" id="st3" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b3_txt" value="Simula il tuo mutuo →" placeholder="Testo" aria-label="Testo del pulsante 3">
+          <input class="gm-campo" type="url" name="b3_url" value="https://www.gomutuo.it/simulazione-avanzata" placeholder="https://…" aria-label="Link del pulsante 3">
         </div>
         <div class="puls">
-          <label class="gm-scelta" title="Stile: bordo"><input type="checkbox" class="gm-spunta" name="b4_on" aria-label="Mostra il pulsante 4, stile bordo"><span class="stile stile--bordo" aria-hidden="true"></span></label>
-          <input class="gm-campo" type="text" name="b4_txt" value="Prenota una consulenza" placeholder="Testo" aria-label="Testo del pulsante 4">
-          <input class="gm-campo" type="url" name="b4_url" value="https://www.gomutuo.it/" placeholder="https://…" aria-label="Link del pulsante 4">
+          <label class="gm-scelta"><input type="checkbox" class="gm-spunta" name="b4_on" aria-label="Mostra il pulsante 4"><span class="stile stile--bordo" id="st4" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b4_txt" value="Guide al mutuo" placeholder="Testo" aria-label="Testo del pulsante 4">
+          <input class="gm-campo" type="url" name="b4_url" value="https://blog.gomutuo.it/" placeholder="https://…" aria-label="Link del pulsante 4">
         </div>
+        <p class="gm-body-xs gm-terziario" id="senza-link" style="margin:12px 0 0">«Prenota una chiamata» compare quando incolli il tuo link di&nbsp;prenotazione.</p>
       </fieldset>
+      <div id="riga-frase"><label class="gm-etichetta" for="msg">Frase sopra i pulsanti</label><input class="gm-campo" type="text" id="msg" name="msg" placeholder="Nessuna frase"><div class="gm-aiuto">Se è vuota non compare.</div></div>
     </section>
 
     <section class="gm-pannello blocco">
@@ -831,7 +854,7 @@ details[open] > summary { margin-bottom: var(--rd-spazio-16); }
       <details>
         <summary class="gm-label-m">Impostazioni avanzate</summary>
         <div class="campi">
-          <div class="largo"><label class="gm-etichetta" for="foto_url">Indirizzo di un'altra foto</label><input class="gm-campo" type="url" id="foto_url" name="foto_url" placeholder="https://…"><div class="gm-aiuto">Vale al posto di quella scelta nell'elenco. Deve essere già ritagliata, 176 × 220.</div></div>
+          <div class="largo"><label class="gm-etichetta" for="foto_url">Indirizzo di un'altra foto</label><input class="gm-campo" type="url" id="foto_url" name="foto_url" placeholder="https://…"><div class="gm-aiuto">Vale al posto di quella scelta nell'elenco. Deve essere già ritagliata per lo stile scelto.</div></div>
           <div class="largo"><label class="gm-etichetta" for="base">Cartella delle immagini</label><input class="gm-campo" type="url" id="base" name="base" value="https://dario-rossi-gogo-credit.github.io/gomutuo-firma/" placeholder="https://…"><div class="gm-aiuto">L'indirizzo pubblico di logo, icone e foto. Non serve cambiarlo.</div></div>
         </div>
       </details>
@@ -899,17 +922,19 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const cifre = s => String(s||'').replace(/[^\d+]/g,'');
 
-let posizione = 'destra', sceltaMano = false;
+let posizione = 'destra', sceltaMano = false, fraseMano = false, simulaMano = false;
+let elenco = {};   // persona -> stili per cui c'è la foto
 function dati(){
   const d = Object.fromEntries(new FormData(form));
   ['anim','oam'].forEach(k => d[k] = form.elements[k].checked);
-  // pulsanti: stile fisso per posizione (1 lime, 2 scuro, 3-4 bordo); visibili solo se spuntati, con testo e link
-  const STILI = [[LIME, INK, LIME], [INK, '#FFFFFF', INK], ['#FFFFFF', INK, INK], ['#FFFFFF', INK, INK]];
-  d.btn = [1,2,3,4].map((n, i) => ({on: form.elements['b'+n+'_on'].checked, txt: (d['b'+n+'_txt']||'').trim(), url: link(d['b'+n+'_url']), stile: STILI[i]}))
-    .filter(b => b.on && b.txt && b.url);
+  // il tasto lime è uno solo: «Prenota» se ha il link, altrimenti «Simula»
+  const p = [1,2,3,4].map(n => ({n, on: form.elements['b'+n+'_on'].checked, txt: (d['b'+n+'_txt']||'').trim(), url: link(d['b'+n+'_url'])}));
+  const vivo = b => b.on && b.txt && b.url, primo = vivo(p[0]) ? 1 : vivo(p[2]) ? 3 : 0;
+  d.btn = p.filter(vivo).map(b => ({...b, stile: b.n === primo ? 'lime' : b.n === 2 ? 'grigio' : 'bordo'})).sort((x, y) => (y.n === primo) - (x.n === primo));
+  d.prenota = vivo(p[0]); d.primo = primo;
   d.base = (d.base||'').trim(); if (d.base && !d.base.endsWith('/')) d.base += '/';
   d.nome = d.nome.trim(); d.email = d.email.trim();
-  d.fotoUrl = link(d.foto_url) || (d.foto ? d.base + 'foto/' + encodeURIComponent(d.foto) : '');
+  d.fotoUrl = link(d.foto_url) || (d.foto && elenco[d.foto]?.has(d.stile) ? d.base + 'foto/' + encodeURIComponent(d.foto + '_' + d.stile + '.png') : '');
   d.foto = !!d.fotoUrl; d.foto_pos = posizione;
   return d;
 }
@@ -930,8 +955,54 @@ function utm(url, d){
   return u.toString();
 }
 
-/* La firma: solo tabelle e stili in linea (regole dei client email). base = cartella delle immagini. */
-function firma(d, base){
+/* Tasti: disegno di Simone (versione 10), uguali nei due stili. Le icone hanno il fondo del loro tasto: calendario sul lime, WhatsApp sul grigio.
+   Ogni tasto è una tabella align="left": su schermi stretti va a capo da solo. Niente margine dopo l'ultimo. */
+const TASTI = {lime: ['#DFFF51', '#DFFF51'], grigio: ['#EFEFEF', '#EFEFEF'], bordo: ['#FFFFFF', '#C7C7C9']};
+function tasti(d, base){
+  return d.btn.map((b, i) => {
+    const [bg, bordo] = TASTI[b.stile], href = esc(utm(b.url, d)), st = `text-decoration:none;color:${INK};`;
+    const ic = b.stile === 'lime' && /prenot|chiamat|consulenz|appuntament/i.test(b.txt) ? ['ic_calendario_lime.png', 16] : b.stile === 'grigio' && /(wa\.me|whatsapp)/i.test(b.url) ? ['ic_wa_grigio.png', 14] : null;
+    return `<table align="left" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;margin:0 ${i === d.btn.length - 1 ? 0 : 10}px 8px 0"><tr><td bgcolor="${bg}" style="background:${bg};border:1px solid ${bordo};border-radius:999px;padding:8px 15px"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse"><tr>${ic ? `<td style="padding:0 6px 0 0;vertical-align:middle"><a href="${href}" target="_blank" style="${st}"><img src="${base}${ic[0]}" width="${ic[1]}" height="${ic[1]}" alt="" style="display:block;border:0"></a></td>` : ''}<td style="font-family:${FONT};font-size:13px;line-height:18px;font-weight:700;white-space:nowrap;vertical-align:middle"><a href="${href}" target="_blank" style="${st}">${esc(b.txt)}</a></td></tr></table></td></tr></table>`;
+  }).join('\n      ');
+}
+const firma = (d, base) => d.stile === 'persona' ? firmaPersona(d, base) : firmaMarchio(d, base);
+
+/* Stile «Persona»: versione 10 di Simone (Figma, file rebranding, 602:773) */
+function firmaPersona(d, base){
+  const GRIGIO = '#5E5E64', TESTO2 = '#444448', FILO = '#D9D9D9';
+  const src = f => /^https?:/.test(f) ? f : base + f;
+  const img = (f, w, h, alt, extra = '') => `<img src="${esc(src(f))}" width="${w}" height="${h}" alt="${esc(alt)}" style="display:block;border:0;outline:none;text-decoration:none;${extra}">`;
+  const a = (href, inner, st = '') => `<a href="${esc(href)}" target="_blank" style="text-decoration:none;color:${INK};${st}">${inner}</a>`;
+  const t = (px, lh, col, peso = 400) => `font-family:${FONT};font-size:${px}px;line-height:${lh}px;color:${col};font-weight:${peso}`;
+  const wa = cifre(d.wa).replace(/^\+/, ''), numero = d.tel || d.wa || '';
+  const contatti = [
+    d.email ? a('mailto:' + d.email, esc(d.email).replace('@', '@<wbr>'), `color:${GRIGIO};`) : '',
+    numero ? a(d.tel ? 'tel:' + cifre(d.tel) : 'https://wa.me/' + wa, esc(numero), `color:${GRIGIO};white-space:nowrap;`) : '',
+  ].filter(Boolean).join('&nbsp;&nbsp;· &nbsp;');
+  return `<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" bgcolor="#FFFFFF" style="border-collapse:collapse;width:100%;max-width:480px;background-color:#FFFFFF;font-family:${FONT};color:${INK}">
+  <tr>
+    <td style="vertical-align:top;padding:0 16px 0 0;width:72px">${a(utm(SITO, d), img(d.foto ? d.fotoUrl : d.anim ? 'go_anim.gif' : 'go.png', 72, 72, d.foto ? d.nome : 'GoMutuo', d.foto ? '' : 'border-radius:16px;'))}</td>
+    <td style="vertical-align:top">
+      <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse"><tr>
+        <td style="${t(17, 24, INK, 700)};padding:0 6px 0 0">${esc(d.nome)}</td>
+        ${d.oam ? `<td style="vertical-align:middle">${img('ic_verificato.png', 16, 16, 'Verificato')}</td>` : ''}
+      </tr></table>
+      <div style="${t(13, 18, GRIGIO)};padding:2px 0 0 0">${esc(d.ruolo)}${d.ruolo ? ' · ' : ''}GoMutuo</div>
+      ${contatti ? `<div style="${t(12.5, 17, GRIGIO)}">${contatti}</div>` : ''}
+      ${d.msg ? `<div style="${t(13, 18, TESTO2)};padding:14px 0 0 0">${esc(d.msg)}</div>` : ''}
+      ${d.btn.length ? `<div style="padding:14px 0 0 0">${tasti(d, base)}</div>` : ''}
+    </td>
+  </tr>
+  <tr><td colspan="2" style="padding:8px 0 0 0"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;border-top:1px solid ${FILO}"><tr>
+      <td style="${t(11, 15, GRIGIO)};padding:12px 12px 0 0;vertical-align:middle">${d.oam ? `GoMutuo è un servizio di GOGO MC SRL,<br>mediatore creditizio iscritto all'OAM con il n.&nbsp;M690.` : ''}</td>
+      <td style="padding:12px 12px 0 0;vertical-align:middle;width:51px">${a(utm(SITO, d), img(d.anim ? 'logotipo_anim.gif' : 'logotipo.png', 51, 16, 'GoMutuo'))}</td>
+      ${d.oam ? `<td style="padding:12px 0 0 0;vertical-align:middle;width:42px">${a(OAM_URL, img('oam_logo.png', 42, 22, 'Iscrizione OAM M690'))}</td>` : ''}
+    </tr></table></td></tr>
+</table>`;
+}
+
+/* Stile «Marchio»: solo tabelle e stili in linea (regole dei client email). base = cartella delle immagini. */
+function firmaMarchio(d, base){
   const fotoImgTag = `<img src="${esc(d.fotoUrl)}" width="${FOTO.w}" height="${FOTO.h}" alt="${esc(d.nome)}" style="display:block;border:0;outline:none;text-decoration:none;">`;
   const fotoDx = d.foto && d.foto_pos !== 'sinistra', fotoSx = d.foto && d.foto_pos === 'sinistra';
   const cols = 3;
@@ -951,12 +1022,10 @@ function firma(d, base){
       <td style="font-family:${FONT};font-size:18px;line-height:22px;font-weight:800;color:${INK};padding:0 6px 0 0">${esc(d.nome)}</td>
       ${d.oam ? `<td style="vertical-align:middle">${img('medaglia-tick.png',16,16,'Verificato')}</td>` : ''}
     </tr></table>`;
-  // ogni pulsante è una tabella align="left": su schermi stretti vanno a capo da soli (anche in Outlook)
-  const pill = (href, testo, bg, fg, bordo) => `<table align="left" cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:separate;margin:0 6px 6px 0"><tr><td bgcolor="${bg}" style="background:${bg};border:1px solid ${bordo};border-radius:999px;padding:6px 13px;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;white-space:nowrap">${a(href, testo, `color:${fg};`)}</td></tr></table>`;
   const cta = d.btn.length ? `<tr><td colspan="${cols}" style="padding:14px 0 0 0">
-      ${d.btn.map(b => pill(utm(b.url, d), esc(b.txt), ...b.stile)).join('\n      ')}
+      ${tasti(d, base)}
     </td></tr>` : '';
-  const piede = `<tr><td colspan="${cols}" style="padding:14px 0 0 0;border-top:0"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;border-top:1px solid ${LINE}"><tr>
+  const piede = `<tr><td colspan="${cols}" style="padding:8px 0 0 0;border-top:0"><table cellpadding="0" cellspacing="0" border="0" role="presentation" width="100%" style="border-collapse:collapse;border-top:1px solid ${LINE}"><tr>
       <td style="padding:12px 12px 0 0;vertical-align:middle;width:104px">${a(utm(SITO,d), img(d.anim?'logotipo_anim.gif':'logotipo.png',104,33,'GoMutuo'))}</td>
       ${d.oam ? `<td style="padding:12px 10px 0 0;vertical-align:middle;font-family:${FONT};font-size:10.5px;line-height:14px;color:${MUTE}">GoMutuo è un servizio di GOGO MC SRL, mediatore creditizio iscritto all'OAM con il n.&nbsp;M690.</td>
       <td style="padding:12px 0 0 0;vertical-align:middle;width:40px">${a(OAM_URL, img('oam-m690.png',40,40,'Iscrizione OAM M690'))}</td>` : '<td></td>'}
@@ -980,52 +1049,78 @@ function firma(d, base){
 }
 
 /* ---------- galleria delle foto ---------- */
-const nomeDa = file => file.replace(/\.png$/i,'').split(/[_\s-]+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
-const tessera = (file, nome) => `<label><input type="radio" name="foto" value="${esc(file)}">
-  <span class="quadro${file ? '' : ' quadro--vuoto'}">${file ? `<img src="${esc(dati().base)}foto/${encodeURIComponent(file)}" alt="">` : '<span class="gm-tondo"><svg aria-hidden="true"><use href="#i-no"/></svg></span>'}</span>
-  <span class="gm-body-xs">${esc(nome)}</span><span class="segno gm-tondo gm-tondo--24 gm-tondo--brand"><svg aria-hidden="true"><use href="#i-spunta"/></svg></span></label>`;
+const STILI = ['persona', 'marchio'];
+const nomeDa = k => k.split('_').filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+const urlFoto = (k, st) => dati().base + 'foto/' + encodeURIComponent(k + '_' + st + '.png');
 async function caricaElenco(){
   const g = $('#galleria'), st = $('#foto-stato');
   g.setAttribute('aria-busy', 'true'); st.innerHTML = '';
   g.innerHTML = '<span class="gm-scheletro gm-scheletro--blocco"></span>'.repeat(4);
-  let file = [];
+  elenco = {}; let errore = false;
   try {
     const r = await fetch(ELENCO_FOTO, {headers: {Accept: 'application/vnd.github+json'}});
     if (!r.ok && r.status !== 404) throw new Error(r.status);   // 404: la cartella non c'è ancora
-    if (r.ok) file = (await r.json()).filter(f => f.type === 'file' && /\.png$/i.test(f.name)).map(f => f.name);
-    if (!file.length) st.innerHTML = '<p class="gm-body-s gm-secondario" style="margin:0">Non ci sono ancora foto. La firma funziona anche senza: per aggiungere la tua, mandala a&nbsp;Dario.</p>';
-  } catch(e) {
-    st.innerHTML = '<div class="gm-avviso gm-avviso--errore"><svg aria-hidden="true"><use href="#i-errore"/></svg><div><strong>L\'elenco delle foto non si è caricato</strong>Controlla la connessione e riprova. Se non basta, aspetta qualche minuto.<br><button type="button" class="gm-btn gm-btn--s" id="riprova" style="margin-top:12px">Riprova</button></div></div>';
-    $('#riprova').onclick = caricaElenco;
-  }
-  g.innerHTML = tessera('', 'Nessuna foto') + file.map(f => tessera(f, nomeDa(f))).join('');
-  g.setAttribute('aria-busy', 'false');
-  g.querySelector('input').checked = true;
+    if (r.ok) for (const f of await r.json()) {
+      const m = f.type === 'file' && f.name.match(/^([a-z0-9_]+)_(persona|marchio)\.png$/);
+      if (m) (elenco[m[1]] ??= new Set()).add(m[2]);
+    }
+  } catch(e) { errore = true; }
+  g.dataset.errore = errore ? '1' : ''; g.setAttribute('aria-busy', 'false');
+  galleria();
+}
+// una casella per persona; se manca la foto per lo stile scelto la casella resta, spenta
+function galleria(){
+  const g = $('#galleria'), stile = form.elements.stile.value, prima = form.elements.foto?.value || '', chi = Object.keys(elenco).sort();
+  if (g.getAttribute('aria-busy') === 'true') return;
+  const mancano = chi.length && !chi.some(k => elenco[k].has(stile));   // nessuno ha la foto per questo stile: niente fila di caselle spente
+  g.innerHTML = ['', ...(mancano ? [] : chi)].map(k => {
+    const c = !k || elenco[k].has(stile);
+    return `<label><input type="radio" name="foto" value="${k}"${c ? '' : ' disabled'}>
+      <span class="quadro quadro--${k ? stile : 'vuoto'}">${!k ? '<span class="gm-tondo"><svg aria-hidden="true"><use href="#i-no"/></svg></span>' : c ? `<img src="${esc(urlFoto(k, stile))}" alt="">` : '<span class="gm-body-xs">Manca in questo stile</span>'}</span>
+      <span class="gm-body-xs">${esc(k ? nomeDa(k) : 'Nessuna foto')}</span><span class="segno gm-tondo gm-tondo--24 gm-tondo--brand"><svg aria-hidden="true"><use href="#i-spunta"/></svg></span></label>`;
+  }).join('');
+  const caselle = [...g.querySelectorAll('input')];
+  (caselle.find(i => i.value === prima && !i.disabled) || caselle[0]).checked = true;
   // appena caricata su GitHub la foto è in elenco ma non ancora online: finché non si vede non si può scegliere
   g.querySelectorAll('img').forEach(im => im.onerror = () => {
-    const l = im.closest('label'), i = l.querySelector('input');
-    if (i.checked) { g.querySelector('input').checked = true; sceltaMano = false; }
+    const i = im.closest('label').querySelector('input');
+    if (i.checked) caselle[0].checked = true;
     i.disabled = true; im.replaceWith(Object.assign(document.createElement('span'), {className: 'gm-body-xs', textContent: 'Online fra poco'}));
     aggiorna();
   });
+  $('#foto-stato').innerHTML = g.dataset.errore
+    ? '<div class="gm-avviso gm-avviso--errore"><svg aria-hidden="true"><use href="#i-errore"/></svg><div><strong>L\'elenco delle foto non si è caricato</strong>Controlla la connessione e riprova. Se non basta, aspetta qualche minuto.<br><button type="button" class="gm-btn gm-btn--s" id="riprova" style="margin-top:12px">Riprova</button></div></div>'
+    : !chi.length ? '<p class="gm-body-s gm-secondario" style="margin:0">Non ci sono ancora foto. La firma funziona anche senza: per aggiungere la tua, mandala a&nbsp;Dario.</p>'
+    : mancano ? '<p class="gm-body-s gm-secondario" style="margin:0">Per lo stile Marchio non ci sono ancora foto. La firma funziona anche&nbsp;senza.</p>' : '';
+  if ($('#riprova')) $('#riprova').onclick = caricaElenco;
   abbina(); aggiorna();
 }
-// la foto col nome della persona si sceglie da sola, finché non se ne sceglie una a mano
+// la foto si sceglie da sola con l'email (dario@… → dario) o col nome completo, finché non se ne sceglie una a mano
 function abbina(){
   if (sceltaMano) return;
-  const mio = slug(form.elements.nome.value);
+  const mio = [slug(form.elements.email.value.split('@')[0]), slug(form.elements.nome.value)];
   const tutte = [...document.querySelectorAll('#galleria input')]; if (!tutte.length) return;
-  (tutte.find(i => i.value && !i.disabled && slug(i.value.replace(/\.png$/i,'')) === mio) || tutte[0]).checked = true;
+  (tutte.find(i => i.value && !i.disabled && mio.includes(i.value)) || tutte[0]).checked = true;
 }
 
 function locale(){ return location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
 
+// la frase segue i pulsanti finché non la si cambia a mano: non invita a prenotare se il tasto non c'è
+function frase(){ if (!fraseMano) form.elements.msg.value = 'Hai domande sul tuo mutuo? ' + (dati().prenota ? 'Prenota una chiamata con me.' : 'Scrivimi, ti rispondo io.'); }
 function aggiorna(){
-  const d = dati();
+  frase();
+  const d = dati(); d.msg = (d.msg || '').trim();
   // In anteprima, aperta dal disco o da localhost, le immagini arrivano dalla cartella assets/ accanto a questa pagina.
-  $('#anteprima').innerHTML = firma({...d, nome: d.nome || 'Nome Cognome'}, d.base);
+  const mostra = {...d, nome: d.nome || 'Nome Cognome'}, dove = d.base;
+  $('#anteprima').innerHTML = firma(mostra, dove);
+  // le due miniature: stessi dati, ognuna nel suo stile e con la sua foto se c'è
+  STILI.forEach(st => { const u = st === d.stile ? d.fotoUrl : elenco[form.elements.foto?.value]?.has(st) ? urlFoto(form.elements.foto.value, st) : '';
+    $('#mini-'+st).innerHTML = firma({...mostra, stile: st, fotoUrl: u, foto: !!u, anim: false}, dove); });
+  $('#senza-link').hidden = d.prenota || !form.elements.b1_on.checked;
+  $('#st3').classList.toggle('stile--lime', d.primo === 3);
+  $('#riga-frase').hidden = d.stile !== 'persona';
   $('#lunga').hidden = firma(d, d.base).length <= 10000;
-  $('#posizione').hidden = !d.foto;
+  $('#posizione').hidden = !d.foto || d.stile !== 'marchio';
 }
 
 // prima di copiare: nome ed email ci devono essere
@@ -1078,7 +1173,12 @@ function avvisa(titolo, testo, tono = 'successo'){
 form.addEventListener('input', e => {
   const n = e.target.name;
   if (n === 'foto') sceltaMano = true;
-  if (n === 'nome') abbina();
+  if (n === 'msg') fraseMano = true;
+  // «Simula» sostituisce «Prenota» finché manca il link: due tasti stanno su una riga sola
+  if (n === 'b3_on') simulaMano = true;
+  if (/^b1_/.test(n) && !simulaMano) form.elements.b3_on.checked = !dati().prenota;
+  if (n === 'stile') return galleria();
+  if (n === 'nome' || n === 'email') abbina();
   if ((n === 'nome' || n === 'email') && e.target.hasAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); $('#'+n+'-err').hidden = true; }
   aggiorna();
 });
@@ -1095,7 +1195,7 @@ linguette.forEach((b, i) => {
   b.onkeydown = e => { const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!k) return; const n = linguette[(i + k + linguette.length) % linguette.length]; apri(n); n.focus(); };
 });
 // generatore.html#solo: solo la firma su bianco (per le immagini di anteprima)
-if (location.hash === '#solo') { document.body.style.cssText = 'background:#fff;padding:24px;margin:0;display:block'; document.body.innerHTML = firma(dati(), dati().base); }
+if (location.hash === '#solo') { document.body.style.cssText = 'background:#fff;padding:24px;margin:0;display:block'; frase(); const d = dati(); document.body.innerHTML = firma(d, d.base); }
 else { aggiorna(); caricaElenco(); }
 </script>
 </body>
