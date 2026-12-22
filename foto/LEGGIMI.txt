@@ -1,0 +1,2 @@
+Foto per le firme email, ritagliate a 176 x 220: nome_cognome.png.
+La pagina della firma mostra da sola tutti i PNG di questa cartella.

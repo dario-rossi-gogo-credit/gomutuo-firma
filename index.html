@@ -2,153 +2,882 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firma email GoMutuo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--lime:#DFFF51;--ink:#2A2A2C;--bg:#F6F7F2;--card:#FFFFFF;--line:#E3E5DA;--mute:#6B6D66;--soft:#EEF0E6;--ok:#2E7D4F;--warn:#B26A00;
-  --f:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#F1F2EC;--bg:#1B1C1A;--card:#242522;--line:#383A35;--mute:#A3A59C;--soft:#2C2E2A;--ok:#6FCF97;--warn:#F2B35A;color-scheme:dark}}
-:root[data-theme="dark"]{--ink:#F1F2EC;--bg:#1B1C1A;--card:#242522;--line:#383A35;--mute:#A3A59C;--soft:#2C2E2A;--ok:#6FCF97;--warn:#F2B35A;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5}
-.band{background:var(--lime);color:#2A2A2C}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.band .wrap{padding-block:22px 20px}
-.band img{height:28px;display:block;margin-bottom:12px}
-.band h1{margin:0;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.15}
-.band p{margin:6px 0 0;max-width:70ch;opacity:.8}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin:20px auto 48px}
-@media (min-width:980px){.grid{grid-template-columns:440px minmax(0,1fr);align-items:start}.form{position:sticky;top:16px}}
-.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.form{display:grid;gap:12px}
-label{display:grid;gap:4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-.btns{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
-.btns legend{padding:0;margin-bottom:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:grid;gap:2px}
-.btnrow{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1.25fr);gap:6px;align-items:center}
-.btnrow input[type=text],.btnrow input[type=url]{font-size:13px;padding:7px 9px;min-width:0}
-.btnrow:has(input[type=checkbox]:not(:checked)) :is(input[type=text],input[type=url],.sw){opacity:.45}
-@media (max-width:520px){.btnrow{grid-template-columns:auto auto minmax(0,1fr)}.btnrow input[type=url]{grid-column:3}}
-.sw{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:block}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input[type=range]{accent-color:#2A2A2C;width:100%}
-input[type=file]{font:inherit;font-size:13px;color:var(--ink)}
-select,input[type=text],input[type=email],input[type=tel],input[type=url]{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-transform:none;letter-spacing:0;font-weight:500}
-input:focus{outline:2px solid var(--lime);outline-offset:1px}
-.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--ink)}
-.hint{font-size:12.5px;color:var(--mute);font-weight:500;text-transform:none;letter-spacing:0}
-h2{font-size:17px;margin:0 0 10px;font-weight:800}
-.stage{background:#fff;border-radius:12px;padding:28px 22px;border:1px solid var(--line);overflow-x:auto}
-.stage .mail{color:#2A2A2C;font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:0 0 18px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-button{font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:10px 16px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
-button.primary{background:var(--lime);color:#2A2A2C;border-color:var(--lime)}
-.msg{font-size:13px;font-weight:600;color:var(--ok);min-height:20px;margin-top:8px}
-.warnbox{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px}
-.warnbox b{color:var(--warn)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{padding:6px 12px;font-size:13px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-ol{margin:0;padding-left:20px;display:grid;gap:4px}
-.how{display:grid;gap:10px}
-.how table{border-collapse:collapse;font-size:13.5px;width:100%}
-.how td,.how th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
-.how th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
-code{overflow-wrap:anywhere;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:5px}
+/* GoMutuo · token di stile per gli strumenti interni
+   Allineati al design system ufficiale di GoMutuo (versione del 30-11-2026:
+   Figma «gomutuo -Dashboard» letto il 23-11, codice di main del 30-11).
+   I colori hanno gli stessi nomi della dashboard (--rd-*, terne RGB):
+   si usano con rgb(var(--rd-...)) e, per la trasparenza, rgb(var(--rd-...) / .5).
+   Raggi, spazi, misure, ombre, curve e livelli portano i nomi delle variabili e
+   degli stili del Figma (raggio/md → --rd-raggio-md, spazio/16 → --rd-spazio-16…).
+   Il tema scuro vale solo per gli strumenti della dashboard: data-tema="scuro" su <html>.
+   Regola del design system: un token nuovo lo decide Simone, qui non se ne inventano. */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap");
+
+:root {
+  /* ---------- fondi (bg/*) ---------- */
+  --rd-bg-default: 255 255 255;      /* card, pannelli, finestre, righe */
+  --rd-bg-soft: 250 250 250;         /* riquadri dentro le card bianche */
+  --rd-bg-floating: 255 255 255;     /* menu, select, popover, calendari */
+  --rd-bg-subtle: 243 243 243;       /* sfondo di lavoro, intestazioni di tabella */
+  --rd-bg-muted: 239 239 239;        /* pista del segmento, hover dei terziari */
+  --rd-bg-disabled: 239 239 239;
+  --rd-bg-card: 245 245 245;         /* la carta grigia, col filo border-card */
+  --rd-bg-pagina: 229 229 229;       /* il fondo delle schermate nuove */
+  --rd-bg-inverse: 42 42 44;         /* suggerimenti, avatar */
+  --rd-bg-overlay: 42 42 44;         /* il velo dietro le finestre */
+
+  --rd-bg-brand: 223 255 81;         /* lime: primario, voce attiva, progressi */
+  --rd-bg-brand-hover: 205 242 44;
+  --rd-bg-brand-pressed: 176 212 17;
+  --rd-bg-brand-subtle: 246 251 221; /* riga o opzione scelta */
+  --rd-bg-accent: 208 182 255;       /* lilla: bottone accento, fascia in testa */
+  --rd-bg-accent-hover: 181 150 238;
+  --rd-bg-accent-pressed: 147 108 218;
+  --rd-bg-accent-subtle: 237 227 255;/* tutto ciò che è dell'AI, lungo termine */
+
+  --rd-bg-success: 23 161 96;        /* solo riempimenti senza testo piccolo */
+  --rd-bg-success-subtle: 236 254 245;
+  --rd-bg-warning: 242 140 15;
+  --rd-bg-warning-subtle: 255 246 235;
+  --rd-bg-danger: 161 37 23;
+  --rd-bg-danger-subtle: 254 237 236;
+  --rd-bg-info: 23 83 161;
+  --rd-bg-info-subtle: 236 244 254;
+
+  /* ---------- testo (text/*) ---------- */
+  --rd-text-primary: 42 42 44;
+  --rd-text-secondary: 68 68 72;
+  --rd-text-tertiary: 94 94 100;     /* etichette, note, intestazioni di colonna */
+  --rd-text-placeholder: 94 94 100;
+  --rd-text-disabled: 163 163 167;
+  --rd-text-inverse: 255 255 255;
+  --rd-text-on-brand: 42 42 44;
+  --rd-text-on-accent: 42 42 44;
+  --rd-text-link: 42 42 44;
+  --rd-text-link-hover: 101 54 186;
+  --rd-text-brand: 86 102 13;        /* il lime leggibile su bianco */
+  --rd-text-accent: 101 54 186;      /* il lilla leggibile su bianco */
+  --rd-text-success: 16 132 78;
+  --rd-text-warning: 173 87 0;
+  --rd-text-danger: 161 37 23;
+  --rd-text-info: 23 83 161;
+
+  /* ---------- bordi (border/*) ---------- */
+  --rd-border-subtle: 239 239 239;   /* linee fra righe */
+  --rd-border-default: 224 224 226;  /* campi vuoti, card (in Tailwind: border-rd-border) */
+  --rd-border-strong: 199 199 201;   /* bottone secondario, campo compilato */
+  --rd-border-floating: 126 126 134; /* menu, select, popover, calendari */
+  --rd-border-card: 212 212 212;
+  --rd-border-disabled: 224 224 226;
+  --rd-border-inverse: 42 42 44;     /* linguetta attiva */
+  --rd-border-focus: 42 42 44;
+  --rd-border-brand: 223 255 81;     /* selezionato, 2 px */
+  --rd-border-accent: 208 182 255;   /* riquadri dell'AI */
+  --rd-border-success: 23 161 96;
+  --rd-border-warning: 219 116 0;
+  --rd-border-danger: 161 37 23;     /* errore, 2 px */
+  --rd-border-info: 23 83 161;
+
+  /* ---------- icone (icon/*) ---------- */
+  --rd-icon-primary: 42 42 44;
+  --rd-icon-secondary: 94 94 100;
+  --rd-icon-disabled: 163 163 167;
+  --rd-icon-inverse: 255 255 255;
+  --rd-icon-on-brand: 42 42 44;
+  --rd-icon-brand: 86 102 13;
+  --rd-icon-accent: 101 54 186;
+  --rd-icon-success: 16 132 78;
+  --rd-icon-warning: 173 87 0;
+  --rd-icon-danger: 161 37 23;
+  --rd-icon-info: 23 83 161;
+  --rd-icon-longterm: 101 54 186;
+  --rd-icon-dot-inactive: 217 217 217;
+
+  /* ---------- carattere ---------- */
+  --rd-font: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  --rd-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---------- raggi (raggio/*) ---------- */
+  --rd-raggio-sm: 8px;     /* focus dei link, angolo delle bolle */
+  --rd-raggio-md: 12px;    /* campi, bottone S, bottone solo icona, voci di menu */
+  --rd-raggio-lg: 16px;    /* bottone M e L, menu, popover, toast, avvisi, card piccole */
+  --rd-raggio-xl: 24px;    /* card grandi, pannelli, finestre */
+  --rd-raggio-2xl: 32px;   /* solo sito: nella dashboard non si usa */
+  --rd-raggio-full: 9999px;/* badge, contatore, avatar, chip, segmento */
+
+  /* ---------- spazi (spazio/*, regola dei 4) ---------- */
+  --rd-spazio-4: 4px;
+  --rd-spazio-8: 8px;
+  --rd-spazio-12: 12px;
+  --rd-spazio-16: 16px;
+  --rd-spazio-20: 20px;
+  --rd-spazio-24: 24px;
+  --rd-spazio-28: 28px;
+  --rd-spazio-32: 32px;
+  --rd-spazio-40: 40px;
+  --rd-spazio-48: 48px;
+  --rd-spazio-64: 64px;
+  --rd-spazio-96: 96px;
+
+  /* ---------- misure fisse (misura/*) ---------- */
+  --rd-controllo-32: 32px;
+  --rd-controllo-36: 36px;  /* bottone S, filtro, chip, voci di menu */
+  --rd-controllo-40: 40px;  /* la misura normale: bottone M, campi, linguette */
+  --rd-controllo-44: 44px;  /* righe di tabella, pista del segmento */
+  --rd-controllo-48: 48px;
+  --rd-controllo-52: 52px;  /* bottone L */
+  --rd-icona-16: 16px;
+  --rd-icona-20: 20px;
+  --rd-icona-24: 24px;
+  --rd-contenuto-560: 560px;
+  --rd-contenuto-1200: 1200px;
+
+  /* ---------- ombre, focus, velo ---------- */
+  --rd-ombra-pannello: 0 4px 16px 0 rgb(0 0 0 / .05);                                        /* Ombra/Pannello */
+  --rd-ombra-galleggiante: 0 4px 10px rgb(42 42 44 / .08), 0 16px 40px -6px rgb(42 42 44 / .2); /* Ombra/Galleggiante */
+  --rd-ombra-sul-velo: 0 24px 64px rgb(42 42 44 / .22), 0 2px 8px rgb(42 42 44 / .08);        /* SHADOW_ON_VEIL */
+  --rd-anello-focus: 0 0 0 2px rgb(var(--rd-bg-default)), 0 0 0 4px rgb(var(--rd-border-focus)); /* Focus/Anello */
+  --rd-velo: rgb(var(--rd-bg-overlay) / .2);                                                  /* BLURRED_VEIL, con sfocatura 16 e saturazione 50 % */
+
+  /* ---------- movimento ---------- */
+  --rd-curva-rimbalzo: cubic-bezier(.34, 1.56, .64, 1);  /* ciò che si accende */
+  --rd-curva-uscita-morbida: cubic-bezier(.22, 1, .36, 1);/* ciò che entra o si disegna */
+  --rd-curva-in-out: cubic-bezier(.65, 0, .35, 1);       /* oscillazioni, uscite */
+  --rd-durata-colore: 150ms;       /* hover e cambi di colore: 100–150 ms */
+  --rd-durata-entrata: 300ms;      /* entrata dei blocchi */
+  --rd-durata-micro: 500ms;        /* micro-interazioni: 0,45–0,65 s */
+  --rd-durata-pagina-esce: 200ms;
+  --rd-durata-pagina-entra: 360ms;
+
+  /* ---------- livelli (z-*) ---------- */
+  --rd-z-header: 30;
+  --rd-z-floating-bg: 35;
+  --rd-z-floating: 40;
+  --rd-z-sidebar: 45;
+  --rd-z-phone: 70;
+  --rd-z-overlay: 100;
+  --rd-z-toast: 200;
+  --rd-z-banner: 300;
+
+  /* ---------- pagina ---------- */
+  --rd-pagina-max: 1612px;        /* cornice delle schermate nuove */
+  --rd-pagina-contenuto: 1526px;  /* contenuto sotto la fascia */
+  --rd-pagina-tessere: 1392px;    /* tessere in fila */
+  --rd-pagina-lati: 32px;         /* 32 ai lati della pagina */
+  --rd-fascia-lati: 60px;         /* fascia lilla: 60 ai lati */
+
+  color-scheme: light;
+}
+
+/* Tema scuro: modo «Scuro» della collezione Colori. Solo dashboard, mai sul sito pubblico.
+   I valori che il design system scrive per esteso sono suoi; gli altri sono quelli che la
+   dashboard usa oggi (rilevati il 16-11-2026), perché vengono dallo stesso src/index.css. */
+[data-tema="scuro"] {
+  --rd-bg-default: 50 51 57;
+  --rd-bg-soft: 45 46 51;
+  --rd-bg-floating: 61 62 69;
+  --rd-bg-subtle: 58 59 66;
+  --rd-bg-muted: 64 65 73;
+  --rd-bg-disabled: 64 65 73;
+  --rd-bg-card: 41 42 47;
+  --rd-bg-pagina: 32 33 37;
+  --rd-bg-inverse: 242 242 243;
+  --rd-bg-overlay: 0 0 0;
+
+  --rd-bg-brand: 223 255 81;
+  --rd-bg-brand-hover: 203 235 63;
+  --rd-bg-brand-pressed: 176 212 17;
+  --rd-bg-brand-subtle: 54 63 23;
+  --rd-bg-accent: 223 255 81;
+  --rd-bg-accent-hover: 203 235 63;
+  --rd-bg-accent-pressed: 176 212 17;
+  --rd-bg-accent-subtle: 52 60 22;
+
+  --rd-bg-success: 47 191 119;
+  --rd-bg-success-subtle: 31 58 45;
+  --rd-bg-warning: 242 140 15;
+  --rd-bg-warning-subtle: 63 42 20;
+  --rd-bg-danger: 224 83 63;
+  --rd-bg-danger-subtle: 67 38 36;
+  --rd-bg-info: 59 130 246;
+  --rd-bg-info-subtle: 32 48 74;
+
+  --rd-text-primary: 240 240 242;
+  --rd-text-secondary: 205 205 211;
+  --rd-text-tertiary: 180 180 188;
+  --rd-text-placeholder: 174 174 182;
+  --rd-text-disabled: 133 133 141;
+  --rd-text-inverse: 18 18 20;
+  --rd-text-on-brand: 18 18 20;
+  --rd-text-on-accent: 18 18 20;
+  --rd-text-link: 242 242 243;
+  --rd-text-link-hover: 223 255 81;
+  --rd-text-brand: 223 255 81;
+  --rd-text-accent: 223 255 81;
+  --rd-text-success: 74 222 150;
+  --rd-text-warning: 255 169 77;
+  --rd-text-danger: 255 138 122;
+  --rd-text-info: 124 178 255;
+
+  --rd-border-subtle: 56 57 64;
+  --rd-border-default: 67 68 75;
+  --rd-border-strong: 124 125 133;
+  --rd-border-floating: 132 133 140;
+  --rd-border-card: 60 61 68;
+  --rd-border-disabled: 67 68 75;
+  --rd-border-inverse: 242 242 243;
+  --rd-border-focus: 223 255 81;
+  --rd-border-brand: 223 255 81;
+  --rd-border-accent: 223 255 81;
+  --rd-border-success: 42 122 82;
+  --rd-border-warning: 138 75 12;
+  --rd-border-danger: 138 58 46;
+  --rd-border-info: 43 76 128;
+
+  --rd-icon-primary: 240 240 242;
+  --rd-icon-secondary: 173 173 181;
+  --rd-icon-disabled: 142 142 150;
+  --rd-icon-inverse: 18 18 20;
+  --rd-icon-on-brand: 18 18 20;
+  --rd-icon-brand: 223 255 81;
+  --rd-icon-accent: 223 255 81;
+  --rd-icon-success: 74 222 150;
+  --rd-icon-warning: 255 169 77;
+  --rd-icon-danger: 255 122 104;
+  --rd-icon-info: 124 178 255;
+  --rd-icon-longterm: 181 150 238;
+  --rd-icon-dot-inactive: 124 125 133;
+
+  --rd-ombra-galleggiante: 0 2px 8px rgb(0 0 0 / .35), 0 16px 40px -8px rgb(0 0 0 / .6);
+  --rd-velo: rgb(var(--rd-bg-overlay) / .4);
+
+  color-scheme: dark;
+}
+
+</style>
+<style>
+/* GoMutuo · componenti per gli strumenti interni
+   Richiede gomutuo-tokens.css caricato prima.
+   Ogni classe gm-* riproduce un atomo o una molecola del design system ufficiale
+   (Figma «gomutuo -Dashboard», versione del 30-11-2026), con le sue misure.
+   Il nome della scheda del design system è scritto sopra ogni blocco (A01, M09, O03…). */
+
+/* ---------- base ---------- */
+.gm, .gm *, .gm *::before, .gm *::after { box-sizing: border-box; }
+.gm {
+  margin: 0;
+  font: 400 14px/20px var(--rd-font);
+  color: rgb(var(--rd-text-primary));
+  -webkit-font-smoothing: antialiased;
+}
+.gm button, .gm input, .gm select, .gm textarea { font-family: var(--rd-font); }
+
+/* Focus/Anello: 2 px che staccano, poi 2 px di border-focus; solo da tastiera */
+.gm :focus-visible { outline: none; box-shadow: var(--rd-anello-focus); }
+
+/* sfondo di lavoro della dashboard */
+.gm-sfondo { background: rgb(var(--rd-bg-subtle)); }
+
+/* pagina nuova: bg-pagina che sfuma nel lilla tenue in alto a sinistra (rd-sfondo-pagina) */
+.gm-pagina {
+  min-height: 100vh;
+  background-color: rgb(var(--rd-bg-pagina));
+  background-image: linear-gradient(337deg, rgb(var(--rd-bg-pagina)) 64.7%, rgb(var(--rd-bg-accent-subtle)) 100%);
+  background-attachment: fixed;
+  overflow-x: clip;
+}
+/* cornice: 1612 al massimo, 32 ai lati, aria in fondo per scorrere oltre l'ultima riga */
+.gm-cornice { max-width: var(--rd-pagina-max); margin: 0 auto; padding: 0 var(--rd-spazio-16) var(--rd-spazio-96); }
+@media (min-width: 768px) { .gm-cornice { padding: 0 var(--rd-pagina-lati) 128px; } }
+/* fascia lilla in testa: sfumatura da bg-accent a trasparente, 32 sopra e sotto, 60 ai lati */
+.gm-fascia { padding: var(--rd-spazio-32) var(--rd-spazio-16); background: linear-gradient(to bottom, rgb(var(--rd-bg-accent)), transparent); }
+@media (min-width: 768px) { .gm-fascia { padding: var(--rd-spazio-32) var(--rd-fascia-lati); } }
+/* testata: tre colonne, avatar e titolo · navigazione · azioni */
+.gm-testata { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--rd-spazio-16); }
+.gm-testata > :last-child { justify-self: end; }
+@media (max-width: 1023px) { .gm-testata { grid-template-columns: 1fr; } .gm-testata > :last-child { justify-self: start; } }
+
+/* ---------- tipografia: i 17 stili del Figma ---------- */
+.gm-display-l { font: 700 72px/80px var(--rd-font); letter-spacing: -1.5px; margin: 0; }
+.gm-display-m { font: 700 60px/64px var(--rd-font); letter-spacing: -1.5px; margin: 0; }
+.gm-h1 { font: 700 48px/56px var(--rd-font); letter-spacing: -1px; margin: 0; }
+.gm-h2 { font: 700 36px/44px var(--rd-font); letter-spacing: -.5px; margin: 0; }
+.gm-h3 { font: 700 30px/38px var(--rd-font); letter-spacing: -.5px; margin: 0; }
+.gm-h4 { font: 700 24px/32px var(--rd-font); margin: 0; }
+.gm-h5 { font: 700 20px/28px var(--rd-font); margin: 0; }
+.gm-h6 { font: 700 18px/26px var(--rd-font); margin: 0; }
+.gm-lead { font: 300 24px/32px var(--rd-font); margin: 0; }
+.gm-body-l { font: 400 18px/28px var(--rd-font); }
+.gm-body-m { font: 400 16px/24px var(--rd-font); }
+.gm-body-s { font: 400 14px/20px var(--rd-font); }
+.gm-body-xs { font: 400 12px/16px var(--rd-font); }
+.gm-label-l { font: 700 16px/20px var(--rd-font); letter-spacing: .2px; }
+.gm-label-m { font: 700 14px/18px var(--rd-font); letter-spacing: .2px; }
+.gm-label-s { font: 700 12px/16px var(--rd-font); letter-spacing: .4px; }
+.gm-overline { font: 700 11px/16px var(--rd-font); letter-spacing: 1.2px; text-transform: uppercase; color: rgb(var(--rd-text-tertiary)); }
+.gm-num { font-variant-numeric: tabular-nums; }
+.gm-secondario { color: rgb(var(--rd-text-secondary)); }
+.gm-terziario { color: rgb(var(--rd-text-tertiary)); }
+
+/* A03 · Link: sempre sottolineato, 4 di spazio e raggio 8 per l'anello */
+.gm-link { display: inline-flex; align-items: center; gap: var(--rd-spazio-4); padding: var(--rd-spazio-4); margin: calc(var(--rd-spazio-4) * -1); border: 0; border-radius: var(--rd-raggio-sm); background: none; color: rgb(var(--rd-text-link)); font: 400 16px/24px var(--rd-font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color var(--rd-durata-colore) var(--rd-curva-in-out); }
+.gm-link--s { font-size: 14px; line-height: 20px; }
+.gm-link:hover { color: rgb(var(--rd-text-link-hover)); }
+
+/* ---------- A01 · Button ---------- */
+.gm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--rd-spazio-8);
+  height: var(--rd-controllo-40); padding: 0 var(--rd-spazio-16); flex: none;
+  border: 1px solid rgb(var(--rd-border-strong)); border-radius: var(--rd-raggio-lg);
+  background: rgb(var(--rd-bg-default)); color: rgb(var(--rd-text-primary));
+  font: 700 14px/18px var(--rd-font); letter-spacing: .2px; white-space: nowrap; text-decoration: none;
+  cursor: pointer; user-select: none;
+  transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out), border-color var(--rd-durata-colore) var(--rd-curva-in-out), color var(--rd-durata-colore) var(--rd-curva-in-out);
+}
+.gm-btn svg { width: var(--rd-icona-20); height: var(--rd-icona-20); stroke-width: 1.5; flex: none; }
+/* stili: senza modificatore è il Secondario */
+.gm-btn:hover { background: rgb(var(--rd-bg-subtle)); }
+.gm-btn--primario { border-color: transparent; background: rgb(var(--rd-bg-brand)); color: rgb(var(--rd-text-on-brand)); }
+.gm-btn--primario:hover { background: rgb(var(--rd-bg-brand-hover)); }
+.gm-btn--primario:active { background: rgb(var(--rd-bg-brand-pressed)); }
+.gm-btn--terziario { border-color: transparent; background: transparent; }
+.gm-btn--terziario:hover { background: rgb(var(--rd-bg-muted)); }
+.gm-btn--accento { border-color: transparent; background: rgb(var(--rd-bg-accent)); color: rgb(var(--rd-text-on-accent)); }
+.gm-btn--accento:hover { background: rgb(var(--rd-bg-accent-hover)); }
+.gm-btn--accento:active { background: rgb(var(--rd-bg-accent-pressed)); }
+.gm-btn--pericolo { border-color: rgb(var(--rd-border-danger)); color: rgb(var(--rd-text-danger)); }
+.gm-btn--pericolo:hover { background: rgb(var(--rd-bg-danger-subtle)); }
+.gm-btn--inverso { border-color: transparent; background: rgb(var(--rd-bg-inverse)); color: rgb(var(--rd-text-inverse)); }
+.gm-btn--inverso:hover { background: rgb(var(--rd-bg-inverse) / .9); }
+/* taglie: M 40 di base, S 36, L 52 */
+.gm-btn--s { height: var(--rd-controllo-36); padding: 0 var(--rd-spazio-12); gap: var(--rd-spazio-4); border-radius: var(--rd-raggio-md); }
+.gm-btn--s svg { width: var(--rd-icona-16); height: var(--rd-icona-16); }
+.gm-btn--l { height: var(--rd-controllo-52); padding: 0 var(--rd-spazio-24); font: 700 16px/20px var(--rd-font); letter-spacing: .2px; }
+/* disattivato: grigio, mai lime sbiadito */
+.gm-btn:disabled, .gm-btn[aria-disabled="true"] { cursor: not-allowed; background: rgb(var(--rd-bg-disabled)); border-color: transparent; color: rgb(var(--rd-text-disabled)); }
+.gm-btn--secondario:disabled, .gm-btn:not([class*="gm-btn--"]):disabled, .gm-btn--pericolo:disabled { background: rgb(var(--rd-bg-default)); border-color: rgb(var(--rd-border-disabled)); }
+.gm-btn--terziario:disabled { background: transparent; }
+/* caricamento: la rotellina prende il posto dell'icona, la larghezza non cambia */
+.gm-btn[aria-busy="true"] { pointer-events: none; }
+
+/* ---------- A02 · Icon button ---------- */
+.gm-btn--icona { width: var(--rd-controllo-40); padding: 0; border-radius: var(--rd-raggio-md); }
+.gm-btn--icona.gm-btn--s { width: var(--rd-controllo-36); }
+/* il Pericolo solo icona è senza fondo e senza bordo, con l'icona rossa */
+.gm-btn--icona.gm-btn--pericolo { border-color: transparent; background: transparent; color: rgb(var(--rd-icon-danger)); }
+.gm-btn--icona.gm-btn--pericolo:hover { background: rgb(var(--rd-bg-danger-subtle)); }
+/* A22 · Toggle button: acceso con fondo lime tenue, bordo lime da 2 e icona piena */
+.gm-btn--icona[aria-pressed="true"] { background: rgb(var(--rd-bg-brand-subtle)); border: 2px solid rgb(var(--rd-border-brand)); }
+
+/* ---------- A04 · Badge (la pastiglia di stato) ---------- */
+.gm-badge { display: inline-flex; align-items: center; gap: var(--rd-spazio-4); height: 24px; padding: var(--rd-spazio-4) var(--rd-spazio-8); border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-muted)); color: rgb(var(--rd-text-tertiary)); font: 700 12px/16px var(--rd-font); letter-spacing: .4px; white-space: nowrap; flex: none; }
+.gm-badge svg { width: var(--rd-icona-16); height: var(--rd-icona-16); stroke-width: 1.5; }
+.gm-badge__punto { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+/* i sette toni: neutro (base), info, in corso, attenzione, successo, errore, lungo termine */
+.gm-badge--info { background: rgb(var(--rd-bg-info-subtle)); color: rgb(var(--rd-text-info)); }
+.gm-badge--in-corso { background: rgb(var(--rd-bg-brand-subtle)); color: rgb(var(--rd-text-brand)); }
+.gm-badge--attenzione { background: rgb(var(--rd-bg-warning-subtle)); color: rgb(var(--rd-text-warning)); }
+.gm-badge--successo { background: rgb(var(--rd-bg-success-subtle)); color: rgb(var(--rd-text-success)); }
+.gm-badge--errore { background: rgb(var(--rd-bg-danger-subtle)); color: rgb(var(--rd-text-danger)); }
+.gm-badge--lungo-termine { background: rgb(var(--rd-bg-accent-subtle)); color: rgb(var(--rd-text-accent)); }
+
+/* ---------- A05 · Counter ---------- */
+.gm-contatore { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 var(--rd-spazio-4); border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-muted)); color: rgb(var(--rd-text-secondary)); font: 700 12px/16px var(--rd-font); letter-spacing: .4px; font-variant-numeric: tabular-nums; flex: none; }
+.gm-contatore--urgente { background: rgb(var(--rd-bg-danger)); color: rgb(var(--rd-text-inverse)); }
+.gm-contatore--normale { background: rgb(var(--rd-bg-inverse)); color: rgb(var(--rd-text-inverse)); }
+.gm-contatore--nuovo { background: rgb(var(--rd-bg-brand)); color: rgb(var(--rd-text-on-brand)); }
+.gm-contatore--punto { height: 8px; min-width: 8px; width: 8px; padding: 0; font-size: 0; }
+
+/* ---------- A06 · Avatar ---------- */
+.gm-avatar { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(var(--rd-bg-inverse)); color: rgb(var(--rd-text-inverse)); font: 700 12px/16px var(--rd-font); letter-spacing: .4px; flex: none; }
+.gm-avatar--32 { width: 32px; height: 32px; }
+.gm-avatar--24 { width: 24px; height: 24px; font-size: 10px; letter-spacing: 0; }
+.gm-avatar--56 { width: 56px; height: 56px; font: 700 18px/26px var(--rd-font); letter-spacing: 0; } /* in testata */
+.gm-avatar[data-punto]::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid rgb(var(--rd-bg-default)); background: rgb(var(--rd-icon-disabled)); }
+.gm-avatar[data-punto="acceso"]::after { background: rgb(var(--rd-bg-success)); }
+
+/* ---------- A07–A10 · Campi (testo, area, unità, tendina) ---------- */
+.gm-etichetta { display: block; margin-bottom: var(--rd-spazio-8); font: 700 14px/18px var(--rd-font); letter-spacing: .2px; }
+.gm-aiuto { margin-top: var(--rd-spazio-4); font: 400 12px/16px var(--rd-font); color: rgb(var(--rd-text-tertiary)); }
+.gm-errore { display: flex; align-items: flex-start; gap: var(--rd-spazio-4); margin-top: var(--rd-spazio-4); font: 400 12px/16px var(--rd-font); color: rgb(var(--rd-text-danger)); }
+.gm-errore svg { width: var(--rd-icona-16); height: var(--rd-icona-16); stroke-width: 1.5; flex: none; }
+.gm-campo {
+  width: 100%; min-width: 0; height: var(--rd-controllo-40); padding: 0 var(--rd-spazio-12);
+  border: 1px solid rgb(var(--rd-border-strong)); border-radius: var(--rd-raggio-md);
+  background: rgb(var(--rd-bg-default)); color: rgb(var(--rd-text-primary));
+  font: 400 16px/24px var(--rd-font); outline: none;
+  transition: border-color var(--rd-durata-colore) var(--rd-curva-in-out), box-shadow var(--rd-durata-colore) var(--rd-curva-in-out);
+}
+.gm-campo:placeholder-shown { border-color: rgb(var(--rd-border-default)); }
+.gm-campo::placeholder { color: rgb(var(--rd-text-placeholder)); }
+.gm-campo--s { height: var(--rd-controllo-36); }
+textarea.gm-campo { height: auto; min-height: 96px; padding: var(--rd-spazio-12); resize: vertical; }
+select.gm-campo { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235e5e64' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; }
+/* focus e tendina aperta: bordo scuro da 2 */
+.gm .gm-campo:focus, .gm .gm-campo:focus-visible { border-color: rgb(var(--rd-border-focus)); box-shadow: inset 0 0 0 1px rgb(var(--rd-border-focus)); }
+/* errore: bordo rosso da 2, con l'icona e la frase sotto (.gm-errore) */
+.gm-campo[aria-invalid="true"] { border-color: rgb(var(--rd-border-danger)); box-shadow: inset 0 0 0 1px rgb(var(--rd-border-danger)); }
+.gm-campo:disabled { cursor: not-allowed; background: rgb(var(--rd-bg-muted)); color: rgb(var(--rd-text-disabled)); border-color: rgb(var(--rd-border-disabled)); }
+/* A09 · Unit field: l'unità scritta a destra, grigia e fissa */
+.gm-unita { position: relative; display: block; }
+.gm-unita .gm-campo { padding-right: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+.gm-unita::after { content: attr(data-unita); position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 400 16px/24px var(--rd-font); color: rgb(var(--rd-text-tertiary)); pointer-events: none; }
+/* M02 · Search field */
+.gm-ricerca { display: inline-flex; align-items: center; gap: var(--rd-spazio-8); width: 304px; max-width: 100%; height: var(--rd-controllo-36); padding: 0 var(--rd-spazio-12); border: 1px solid rgb(var(--rd-border-default)); border-radius: var(--rd-raggio-md); background: rgb(var(--rd-bg-default)); color: rgb(var(--rd-icon-secondary)); transition: border-color var(--rd-durata-colore) var(--rd-curva-in-out), box-shadow var(--rd-durata-colore) var(--rd-curva-in-out); }
+.gm-ricerca:focus-within { border-color: rgb(var(--rd-border-inverse)); box-shadow: inset 0 0 0 1px rgb(var(--rd-border-inverse)); }
+.gm-ricerca input { flex: 1; min-width: 0; height: 24px; border: 0; background: transparent; color: rgb(var(--rd-text-primary)); font: 400 16px/24px var(--rd-font); outline: none; }
+.gm .gm-ricerca input:focus-visible { box-shadow: none; }
+.gm-ricerca input::placeholder { color: rgb(var(--rd-text-placeholder)); }
+.gm-ricerca svg { width: var(--rd-icona-16); height: var(--rd-icona-16); stroke-width: 1.5; flex: none; }
+
+/* ---------- A11 · Checkbox, A12 · Radio, A13 · Switch ---------- */
+.gm-scelta { display: inline-flex; align-items: center; gap: var(--rd-spazio-8); padding: var(--rd-spazio-4); border-radius: var(--rd-raggio-sm); font: 400 16px/24px var(--rd-font); cursor: pointer; }
+.gm-spunta, .gm-radio, .gm-interruttore { appearance: none; -webkit-appearance: none; margin: 0; flex: none; cursor: pointer; transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out), border-color var(--rd-durata-colore) var(--rd-curva-in-out); }
+/* casella: 24, raggio 8; spuntata nera con la spunta lime */
+.gm-spunta { width: 24px; height: 24px; border: 1.5px solid rgb(var(--rd-icon-secondary)); border-radius: var(--rd-raggio-sm); background: rgb(var(--rd-bg-default)) center / 16px no-repeat; }
+.gm-spunta:checked, .gm-spunta:indeterminate { border-color: rgb(var(--rd-bg-inverse)); background-color: rgb(var(--rd-bg-inverse)); }
+.gm-spunta:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23DFFF51' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
+.gm-spunta:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23DFFF51' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E"); }
+/* scelta singola: cerchio 24; scelta nera col punto lime da 8 */
+.gm-radio { width: 24px; height: 24px; border: 1.5px solid rgb(var(--rd-icon-secondary)); border-radius: 50%; background: rgb(var(--rd-bg-default)); }
+.gm-radio:checked { border-color: rgb(var(--rd-bg-inverse)); background: radial-gradient(circle, rgb(var(--rd-bg-brand)) 4px, rgb(var(--rd-bg-inverse)) 4.5px); }
+/* interruttore: pista 44×24, pallino 16 a 4 dal bordo; acceso pista nera e pallino lime a destra */
+.gm-interruttore { position: relative; width: 44px; height: 24px; border: 1.5px solid rgb(var(--rd-icon-secondary)); border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-subtle)); }
+.gm-interruttore::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 16px; height: 16px; border-radius: 50%; background: rgb(var(--rd-icon-secondary)); transition: transform var(--rd-durata-colore) var(--rd-curva-uscita-morbida), background-color var(--rd-durata-colore) var(--rd-curva-in-out); }
+.gm-interruttore:checked { border-color: rgb(var(--rd-bg-inverse)); background: rgb(var(--rd-bg-inverse)); }
+.gm-interruttore:checked::after { transform: translateX(20px); background: rgb(var(--rd-bg-brand)); }
+.gm-spunta:disabled, .gm-radio:disabled, .gm-interruttore:disabled { cursor: not-allowed; border-color: rgb(var(--rd-border-disabled)); background-color: rgb(var(--rd-bg-disabled)); }
+/* al buio il «nero» è chiaro: la spunta lime diventa scura */
+[data-tema="scuro"] .gm-spunta:checked, [data-tema="scuro"] .gm-spunta:indeterminate { border-color: rgb(var(--rd-bg-brand)); background-color: rgb(var(--rd-bg-brand)); }
+[data-tema="scuro"] .gm-spunta:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121214' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
+[data-tema="scuro"] .gm-radio:checked { border-color: rgb(var(--rd-bg-brand)); background: radial-gradient(circle, rgb(var(--rd-text-on-brand)) 4px, rgb(var(--rd-bg-brand)) 4.5px); }
+[data-tema="scuro"] .gm-interruttore:checked { border-color: rgb(var(--rd-bg-brand)); background: rgb(var(--rd-bg-brand)); }
+[data-tema="scuro"] .gm-interruttore:checked::after { background: rgb(var(--rd-text-on-brand)); }
+[data-tema="scuro"] .gm-spunta:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23121214' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E"); }
+
+/* ---------- A14 · Tab e M18 · Tab bar ---------- */
+.gm-linguette { display: flex; gap: var(--rd-spazio-4); border-bottom: 1px solid rgb(var(--rd-border-subtle)); overflow-x: auto; scrollbar-width: none; }
+.gm-linguetta {
+  position: relative; display: inline-flex; align-items: center; gap: var(--rd-spazio-8); height: var(--rd-controllo-40); padding: 0 var(--rd-spazio-12);
+  border: 0; background: none; color: rgb(var(--rd-text-tertiary)); font: 700 14px/18px var(--rd-font); letter-spacing: .2px; white-space: nowrap; cursor: pointer;
+  transition: color var(--rd-durata-colore) var(--rd-curva-in-out);
+}
+.gm-linguetta svg { width: var(--rd-icona-16); height: var(--rd-icona-16); stroke-width: 1.5; }
+.gm-linguetta::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out); }
+.gm-linguetta:hover::after { background: rgb(var(--rd-border-strong)); }
+.gm-linguetta[aria-selected="true"] { color: rgb(var(--rd-text-primary)); }
+.gm-linguetta[aria-selected="true"]::after { background: rgb(var(--rd-border-inverse)); }
+.gm-linguetta:disabled { color: rgb(var(--rd-text-disabled)); cursor: not-allowed; }
+
+/* ---------- A15 · Segmented control ---------- */
+.gm-segmenti { display: inline-flex; gap: var(--rd-spazio-4); width: fit-content; max-width: 100%; height: var(--rd-controllo-44); padding: var(--rd-spazio-4); border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-muted)); }
+.gm-segmento {
+  height: var(--rd-controllo-36); padding: 0 var(--rd-spazio-16); border: 0; border-radius: var(--rd-raggio-full);
+  background: transparent; color: rgb(var(--rd-text-secondary));
+  font: 700 14px/18px var(--rd-font); letter-spacing: .2px; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--rd-durata-entrata) var(--rd-curva-uscita-morbida), color var(--rd-durata-colore) var(--rd-curva-in-out), box-shadow var(--rd-durata-entrata) var(--rd-curva-uscita-morbida);
+}
+.gm-segmento:hover { color: rgb(var(--rd-text-primary)); }
+/* la voce scelta è bianca con l'Ombra/Pannello */
+.gm-segmento[aria-checked="true"], .gm-segmento[aria-pressed="true"] { background: rgb(var(--rd-bg-default)); color: rgb(var(--rd-text-primary)); box-shadow: var(--rd-ombra-pannello); }
+
+/* ---------- A16 · Filter chip e M19 · Filter button ---------- */
+.gm-chip, .gm-filtro {
+  display: inline-flex; align-items: center; gap: var(--rd-spazio-8); height: var(--rd-controllo-36); padding: 0 var(--rd-spazio-12);
+  border: 1px solid rgb(var(--rd-border-default)); border-radius: var(--rd-raggio-full);
+  background: rgb(var(--rd-bg-default)); color: rgb(var(--rd-text-primary));
+  font: 700 14px/18px var(--rd-font); letter-spacing: .2px; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out), border-color var(--rd-durata-colore) var(--rd-curva-in-out);
+}
+.gm-chip svg, .gm-filtro svg { width: var(--rd-icona-16); height: var(--rd-icona-16); stroke-width: 1.5; flex: none; }
+.gm-chip:hover, .gm-filtro:hover { background: rgb(var(--rd-bg-subtle)); }
+/* scelto: fondo lime tenue, bordo lime da 2 e la spunta (si scrive nell'HTML) */
+.gm-chip[aria-pressed="true"], .gm-filtro[data-scelto] { padding: 0 11px; border: 2px solid rgb(var(--rd-border-brand)); background: rgb(var(--rd-bg-brand-subtle)); }
+.gm-chip:not([aria-pressed="true"]) .gm-chip__spunta { display: none; }
+/* il filtro scelto dice «Nome: valore», col nome grigio */
+.gm-filtro__nome { font-weight: 400; color: rgb(var(--rd-text-tertiary)); }
+/* aperto: bordo scuro, freccia in su */
+.gm-filtro[aria-expanded="true"] { border-color: rgb(var(--rd-border-inverse)); }
+.gm-filtro[aria-expanded="true"] .gm-filtro__freccia { transform: rotate(180deg); }
+.gm-chip:disabled, .gm-filtro:disabled { cursor: not-allowed; color: rgb(var(--rd-text-disabled)); border-color: rgb(var(--rd-border-disabled)); background: rgb(var(--rd-bg-default)); }
+/* M19 · Filter bar: ricerca, filtri, separatore, chip, a destra il conteggio */
+.gm-barra-filtri { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rd-spazio-8); }
+.gm-barra-filtri__separatore { width: 1px; height: 24px; background: rgb(var(--rd-border-default)); }
+.gm-barra-filtri__conteggio { margin-left: auto; font: 700 14px/18px var(--rd-font); letter-spacing: .2px; color: rgb(var(--rd-text-tertiary)); font-variant-numeric: tabular-nums; }
+
+/* ---------- A17 · Tooltip ---------- */
+.gm-suggerimento { position: relative; display: inline-block; max-width: 240px; padding: var(--rd-spazio-8) var(--rd-spazio-12); border-radius: var(--rd-raggio-md); background: rgb(var(--rd-bg-inverse)); color: rgb(var(--rd-text-inverse)); font: 400 14px/20px var(--rd-font); }
+.gm-suggerimento::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px; margin-left: -6px; background: inherit; border-radius: 2px; transform: rotate(45deg); }
+
+/* ---------- A18 · Separatore, scheletro, avanzamento ---------- */
+.gm-separatore { border: 0; height: 1px; margin: 0; background: rgb(var(--rd-border-subtle)); }
+.gm-scheletro { display: block; height: 12px; border-radius: var(--rd-raggio-full); background-color: rgb(var(--rd-bg-muted)); background-image: linear-gradient(100deg, transparent 42%, rgb(255 255 255 / .45) 50%, transparent 58%); background-size: 200% 100%; animation: gm-luccichio 1.6s linear infinite; }
+.gm-scheletro--cerchio { width: 40px; height: 40px; border-radius: 50%; }
+.gm-scheletro--blocco { height: 96px; border-radius: var(--rd-raggio-lg); }
+[data-tema="scuro"] .gm-scheletro { background-image: linear-gradient(100deg, transparent 42%, rgb(255 255 255 / .08) 50%, transparent 58%); }
+.gm-avanzamento { height: 8px; border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-muted)); overflow: hidden; }
+.gm-avanzamento > span { display: block; height: 100%; border-radius: inherit; background: rgb(var(--rd-bg-inverse)); }
+/* barra divisa in parti proporzionali (Stat bar): un figlio per parte, larghezza con flex */
+.gm-barra { display: flex; gap: var(--rd-spazio-4); height: 8px; }
+.gm-barra > * { min-width: 4px; border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-muted)); }
+.gm-barra > .gm-pieno-successo { background: rgb(var(--rd-bg-success)); }
+.gm-barra > .gm-pieno-errore { background: rgb(var(--rd-bg-danger)); }
+.gm-barra > .gm-pieno-attenzione { background: rgb(var(--rd-bg-warning)); }
+.gm-barra > .gm-pieno-brand { background: rgb(var(--rd-bg-brand)); }
+.gm-barra > .gm-pieno-info { background: rgb(var(--rd-bg-info)); }
+
+/* ---------- A20 · Spinner ---------- */
+.gm-rotellina { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: rgb(0 0 0 / 0); box-shadow: inset 0 0 0 0 transparent; opacity: .9; animation: gm-giro .8s linear infinite; flex: none; }
+.gm-rotellina::before { content: none; }
+.gm-rotellina--20 { width: 20px; height: 20px; }
+.gm-rotellina--24 { width: 24px; height: 24px; }
+.gm-rotellina--32 { width: 32px; height: 32px; border-width: 3px; }
+
+/* ---------- A21 · Icon in a circle ---------- */
+.gm-tondo { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(var(--rd-bg-muted)); color: rgb(var(--rd-icon-secondary)); flex: none; }
+.gm-tondo svg { width: var(--rd-icona-24); height: var(--rd-icona-24); stroke-width: 1.5; }
+.gm-tondo--32 { width: 32px; height: 32px; }
+.gm-tondo--24 { width: 24px; height: 24px; }
+.gm-tondo--32 svg, .gm-tondo--24 svg { width: var(--rd-icona-16); height: var(--rd-icona-16); }
+.gm-tondo--info { background: rgb(var(--rd-bg-info-subtle)); color: rgb(var(--rd-icon-info)); }
+.gm-tondo--in-corso { background: rgb(var(--rd-bg-brand-subtle)); color: rgb(var(--rd-icon-brand)); }
+.gm-tondo--attenzione { background: rgb(var(--rd-bg-warning-subtle)); color: rgb(var(--rd-icon-warning)); }
+.gm-tondo--successo { background: rgb(var(--rd-bg-success-subtle)); color: rgb(var(--rd-icon-success)); }
+.gm-tondo--errore { background: rgb(var(--rd-bg-danger-subtle)); color: rgb(var(--rd-icon-danger)); }
+.gm-tondo--lungo-termine { background: rgb(var(--rd-bg-accent-subtle)); color: rgb(var(--rd-icon-longterm)); }
+.gm-tondo--brand { background: rgb(var(--rd-bg-brand)); color: rgb(var(--rd-icon-on-brand)); }
+
+/* ---------- contenitori: gerarchia della pagina ---------- */
+/* pannello bianco senza ombra: card grandi, raggio 24, 16 dentro */
+.gm-pannello { border-radius: var(--rd-raggio-xl); background: rgb(var(--rd-bg-default)); padding: var(--rd-spazio-16); }
+/* il solo punto forte della pagina: l'unico con l'ombra */
+.gm-pannello--forte { box-shadow: var(--rd-ombra-pannello); }
+/* card piccola: raggio 16 */
+.gm-card { border-radius: var(--rd-raggio-lg); background: rgb(var(--rd-bg-default)); border: 1px solid rgb(var(--rd-border-default)); padding: var(--rd-spazio-16); }
+/* carta grigia: bg-card col filo border-card, raggio 16 */
+.gm-card--grigia { background: rgb(var(--rd-bg-card)); border-color: rgb(var(--rd-border-card)); }
+/* riquadro dentro una card bianca */
+.gm-riquadro { border-radius: var(--rd-raggio-md); background: rgb(var(--rd-bg-soft)); padding: var(--rd-spazio-12); }
+/* tutto ciò che propone o scrive l'AI: lilla tenue */
+.gm-ai { border-radius: var(--rd-raggio-lg); background: rgb(var(--rd-bg-accent-subtle)); border: 1px solid rgb(var(--rd-border-accent)); padding: var(--rd-spazio-16); }
+
+/* M23 · Stat card: bianca, Ombra/Pannello, raggio 24, 20 dentro, 16 fra le parti */
+.gm-tessera-numero { display: flex; flex-direction: column; gap: var(--rd-spazio-16); border-radius: var(--rd-raggio-xl); background: rgb(var(--rd-bg-default)); box-shadow: var(--rd-ombra-pannello); padding: var(--rd-spazio-20); }
+.gm-tessera-numero--piatta { box-shadow: none; }
+
+/* M16 · Page header (pagine vecchie): card bianca, Ombra/Pannello, raggio 24, 24 dentro, 20 fra le parti */
+.gm-intestazione { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rd-spazio-20); border-radius: var(--rd-raggio-xl); background: rgb(var(--rd-bg-default)); box-shadow: var(--rd-ombra-pannello); padding: var(--rd-spazio-24); }
+
+/* M26 · Description list: etichetta grigia in colonna da 176, valore scuro, riga sotto */
+.gm-dati { margin: 0; border-radius: var(--rd-raggio-md); background: rgb(var(--rd-bg-default)); }
+.gm-dato { display: grid; grid-template-columns: 176px 1fr; align-items: center; gap: var(--rd-spazio-12); min-height: var(--rd-controllo-44); margin-left: var(--rd-spazio-16); padding-right: var(--rd-spazio-16); border-bottom: 1px solid rgb(var(--rd-border-subtle)); font: 400 14px/20px var(--rd-font); }
+.gm-dato:last-child { border-bottom: 0; }
+.gm-dato dt { color: rgb(var(--rd-text-tertiary)); }
+.gm-dato dd { margin: 0; color: rgb(var(--rd-text-primary)); }
+@media (max-width: 559px) { .gm-dato { grid-template-columns: 1fr; gap: 0; padding: var(--rd-spazio-8) var(--rd-spazio-16) var(--rd-spazio-8) 0; } .gm-dato dt { font-size: 12px; line-height: 16px; } .gm-dato dd { font-size: 16px; line-height: 24px; } }
+
+/* ---------- M13 · Alert banner: fondo tenue, senza bordo, raggio 16 ---------- */
+.gm-avviso { display: flex; align-items: flex-start; gap: var(--rd-spazio-12); border-radius: var(--rd-raggio-lg); padding: var(--rd-spazio-16); background: rgb(var(--rd-bg-info-subtle)); color: rgb(var(--rd-text-primary)); font: 400 14px/20px var(--rd-font); }
+.gm-avviso > svg { width: var(--rd-icona-20); height: var(--rd-icona-20); stroke-width: 1.5; flex: none; color: rgb(var(--rd-icon-info)); }
+.gm-avviso strong { display: block; font: 700 14px/18px var(--rd-font); letter-spacing: .2px; }
+.gm-avviso--in-riga { align-items: center; padding: var(--rd-spazio-8) var(--rd-spazio-12); }
+.gm-avviso--in-riga > svg { width: var(--rd-icona-16); height: var(--rd-icona-16); }
+.gm-avviso--attenzione { background: rgb(var(--rd-bg-warning-subtle)); }
+.gm-avviso--attenzione > svg { color: rgb(var(--rd-icon-warning)); }
+.gm-avviso--errore { background: rgb(var(--rd-bg-danger-subtle)); }
+.gm-avviso--errore > svg { color: rgb(var(--rd-icon-danger)); }
+.gm-avviso--successo { background: rgb(var(--rd-bg-success-subtle)); }
+.gm-avviso--successo > svg { color: rgb(var(--rd-icon-success)); }
+
+/* ---------- M12 · Toast: largo 360, in basso a destra a 24 dal bordo ---------- */
+.gm-toast { display: flex; align-items: flex-start; gap: var(--rd-spazio-12); width: 360px; max-width: calc(100vw - 32px); padding: var(--rd-spazio-16); border-radius: var(--rd-raggio-lg); border: 1px solid rgb(var(--rd-border-subtle)); background: rgb(var(--rd-bg-default)); box-shadow: var(--rd-ombra-pannello); }
+.gm-toast--fisso { position: fixed; right: 24px; bottom: 24px; z-index: var(--rd-z-toast); }
+.gm-toast__testo { flex: 1; display: flex; flex-direction: column; gap: var(--rd-spazio-4); font: 400 14px/20px var(--rd-font); }
+.gm-toast__testo strong { font: 700 14px/18px var(--rd-font); letter-spacing: .2px; }
+
+/* ---------- M14 · Empty state ---------- */
+.gm-vuoto { display: flex; flex-direction: column; align-items: center; gap: var(--rd-spazio-8); max-width: 360px; margin: 0 auto; padding: var(--rd-spazio-32) 0; text-align: center; color: rgb(var(--rd-text-secondary)); font: 400 14px/20px var(--rd-font); }
+.gm-vuoto strong { font: 700 14px/18px var(--rd-font); letter-spacing: .2px; color: rgb(var(--rd-text-primary)); }
+.gm-vuoto .gm-btn { margin-top: var(--rd-spazio-8); }
+.gm-vuoto--pagina { max-width: 480px; padding: var(--rd-spazio-48) 0; }
+.gm-vuoto--pagina strong { font: 700 16px/20px var(--rd-font); }
+
+/* ---------- M09 · Dropdown menu e M11 · Popover (galleggianti) ---------- */
+.gm-galleggiante { background: rgb(var(--rd-bg-floating)); border: 1px solid rgb(var(--rd-border-floating)); box-shadow: var(--rd-ombra-galleggiante); border-radius: var(--rd-raggio-lg); }
+.gm-menu { min-width: 200px; max-width: 320px; padding: var(--rd-spazio-4); }
+.gm-menu__gruppo { padding: var(--rd-spazio-8) var(--rd-spazio-8) var(--rd-spazio-4); font: 700 11px/16px var(--rd-font); letter-spacing: 1.2px; text-transform: uppercase; color: rgb(var(--rd-text-tertiary)); }
+.gm-menu__voce { display: flex; align-items: center; gap: var(--rd-spazio-8); width: 100%; height: var(--rd-controllo-36); padding: 0 var(--rd-spazio-8); border: 0; border-radius: var(--rd-raggio-md); background: none; color: rgb(var(--rd-text-primary)); font: 400 14px/20px var(--rd-font); text-align: left; text-decoration: none; cursor: pointer; }
+.gm-menu__voce:hover, .gm-menu__voce:focus-visible, .gm-menu__voce[data-highlighted] { background: rgb(var(--rd-bg-muted)); }
+.gm-menu__voce svg { width: var(--rd-icona-16); height: var(--rd-icona-16); stroke-width: 1.5; color: rgb(var(--rd-icon-secondary)); flex: none; }
+.gm-menu__voce[aria-checked="true"]::after { content: ""; margin-left: auto; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.gm-menu__voce--pericolo, .gm-menu__voce--pericolo svg { color: rgb(var(--rd-text-danger)); }
+.gm-menu__voce--pericolo:hover { background: rgb(var(--rd-bg-danger-subtle)); }
+.gm-menu hr { border: 0; border-top: 1px solid rgb(var(--rd-border-subtle)); margin: var(--rd-spazio-4) 0; }
+.gm-popover { width: 320px; max-width: calc(100vw - 32px); padding: var(--rd-spazio-16); display: flex; flex-direction: column; gap: var(--rd-spazio-12); font: 400 14px/20px var(--rd-font); }
+
+/* ---------- M25 · Data table ---------- */
+.gm-tabella-scorre { overflow: auto; overscroll-behavior: contain; }
+.gm-tabella { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--rd-font); }
+.gm-tabella th { position: sticky; top: 0; z-index: 1; height: var(--rd-controllo-40); padding: 0 var(--rd-spazio-12); background: rgb(var(--rd-bg-subtle)); border-bottom: 1px solid rgb(var(--rd-border-subtle)); color: rgb(var(--rd-text-tertiary)); font: 700 12px/16px var(--rd-font); letter-spacing: .4px; text-align: left; white-space: nowrap; }
+.gm-tabella td { height: var(--rd-controllo-44); padding: 0 var(--rd-spazio-12); background: rgb(var(--rd-bg-default)); border-bottom: 1px solid rgb(var(--rd-border-subtle)); transition: background-color 100ms var(--rd-curva-in-out); }
+.gm-tabella tbody tr:hover td { background: rgb(var(--rd-bg-subtle)); }
+.gm-tabella tbody tr[aria-selected="true"] td { background: rgb(var(--rd-bg-brand-subtle)); }
+.gm-tabella .gm-numero { text-align: right; font-variant-numeric: tabular-nums; }
+.gm-tabella .gm-manca { color: rgb(var(--rd-text-tertiary)); }
+/* azioni della riga: compaiono al passaggio o col focus */
+.gm-azioni-riga { display: inline-flex; gap: var(--rd-spazio-4); opacity: 0; transition: opacity var(--rd-durata-colore) var(--rd-curva-in-out); }
+.gm-tabella tr:hover .gm-azioni-riga, .gm-tabella tr:focus-within .gm-azioni-riga { opacity: 1; }
+/* variante della Lead list: righe staccate (44 + 12) e intestazione alta 70 */
+.gm-tabella--staccata { border-collapse: separate; border-spacing: 0 var(--rd-spazio-12); }
+.gm-tabella--staccata th { height: 70px; border-bottom: 0; }
+.gm-tabella--staccata th:first-child, .gm-tabella--staccata td:first-child { border-radius: var(--rd-raggio-md) 0 0 var(--rd-raggio-md); }
+.gm-tabella--staccata th:last-child, .gm-tabella--staccata td:last-child { border-radius: 0 var(--rd-raggio-md) var(--rd-raggio-md) 0; }
+.gm-tabella--staccata td { border-bottom: 0; }
+
+/* ---------- O38 · Navigation bar ---------- */
+.gm-nav { display: inline-flex; align-items: center; gap: var(--rd-spazio-4); max-width: 100%; padding: var(--rd-spazio-4); border-radius: var(--rd-raggio-md); background: rgb(var(--rd-bg-default)); overflow-x: auto; scrollbar-width: none; }
+.gm-nav::-webkit-scrollbar { display: none; }
+.gm-nav__voce { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--rd-spazio-8); min-width: var(--rd-controllo-40); height: var(--rd-controllo-40); padding: 0 var(--rd-spazio-12); border-radius: var(--rd-raggio-md); color: rgb(var(--rd-icon-primary)); font: 700 14px/18px var(--rd-font); letter-spacing: .2px; text-decoration: none; white-space: nowrap; transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out); }
+.gm-nav__voce svg { width: var(--rd-icona-20); height: var(--rd-icona-20); stroke-width: 1.5; flex: none; }
+.gm-nav__voce:hover { background: rgb(var(--rd-bg-muted)); }
+/* la voce attiva è una pillola lime col nome; sul lime il contatore diventa scuro */
+.gm-nav__voce[aria-current="page"] { border-radius: var(--rd-raggio-full); background: rgb(var(--rd-bg-brand)); color: rgb(var(--rd-text-on-brand)); }
+.gm-nav__voce[aria-current="page"] .gm-contatore { background: rgb(var(--rd-text-on-brand)); color: rgb(var(--rd-bg-brand)); }
+.gm-nav__voce:not([aria-current="page"]) .gm-nav__nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gm-nav__linea { width: 1px; height: 30px; background: rgb(var(--rd-icon-disabled)); flex: none; }
+
+/* ---------- O03 · Dialog (elemento <dialog>) ---------- */
+.gm-finestra { margin: auto; width: 560px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--rd-raggio-xl); background: rgb(var(--rd-bg-default)); color: rgb(var(--rd-text-primary)); box-shadow: var(--rd-ombra-sul-velo); overflow: hidden; }
+.gm-finestra[open] { display: flex; flex-direction: column; animation: gm-finestra-entra var(--rd-durata-entrata) var(--rd-curva-uscita-morbida) backwards; }
+.gm-finestra--s { width: 400px; }
+.gm-finestra--l { width: 800px; }
+.gm-finestra--xl { width: 1152px; }
+.gm-finestra--xxl { width: 1280px; }
+/* un velo solo: overlay al 20 % (al buio 40 %), sfocatura 16, saturazione al 50 % */
+.gm-finestra::backdrop { background: var(--rd-velo); backdrop-filter: blur(16px) saturate(.5); -webkit-backdrop-filter: blur(16px) saturate(.5); }
+.gm-finestra__testa { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--rd-spazio-16); padding: var(--rd-spazio-24) var(--rd-spazio-24) var(--rd-spazio-16); }
+.gm-finestra__testa h2 { font: 700 18px/26px var(--rd-font); margin: 0; }
+.gm-finestra__testa p { margin: var(--rd-spazio-4) 0 0; font: 400 14px/20px var(--rd-font); color: rgb(var(--rd-text-secondary)); }
+.gm-finestra__corpo { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--rd-spazio-24); }
+.gm-finestra__piede { display: flex; align-items: center; justify-content: flex-end; gap: var(--rd-spazio-8); padding: var(--rd-spazio-24); }
+.gm-finestra__riepilogo { margin-right: auto; font: 400 14px/20px var(--rd-font); color: rgb(var(--rd-text-secondary)); }
+/* da L in su: filo sotto la testata e sopra i bottoni, corpo grigio con gruppi bianchi */
+.gm-finestra--l .gm-finestra__testa, .gm-finestra--xl .gm-finestra__testa, .gm-finestra--xxl .gm-finestra__testa { border-bottom: 1px solid rgb(var(--rd-border-subtle)); padding-bottom: var(--rd-spazio-24); }
+.gm-finestra--l .gm-finestra__corpo, .gm-finestra--xl .gm-finestra__corpo, .gm-finestra--xxl .gm-finestra__corpo { background: rgb(var(--rd-bg-subtle)); padding: var(--rd-spazio-24); }
+.gm-finestra--l .gm-finestra__piede, .gm-finestra--xl .gm-finestra__piede, .gm-finestra--xxl .gm-finestra__piede { border-top: 1px solid rgb(var(--rd-border-subtle)); }
+
+/* ---------- movimento ---------- */
+/* entrata dei blocchi: dissolvenza + 8 px, 300 ms */
+.gm-entra { animation: gm-arrivo var(--rd-durata-entrata) ease-out backwards; }
+/* righe a cascata: 40 ms l'una, solo le prime otto */
+.gm-a-scala > * { animation: gm-arrivo var(--rd-durata-entrata) ease-out backwards; }
+.gm-a-scala > :nth-child(2) { animation-delay: 40ms; }
+.gm-a-scala > :nth-child(3) { animation-delay: 80ms; }
+.gm-a-scala > :nth-child(4) { animation-delay: 120ms; }
+.gm-a-scala > :nth-child(5) { animation-delay: 160ms; }
+.gm-a-scala > :nth-child(6) { animation-delay: 200ms; }
+.gm-a-scala > :nth-child(7) { animation-delay: 240ms; }
+.gm-a-scala > :nth-child(8) { animation-delay: 280ms; }
+.gm-a-scala > :nth-child(n+9) { animation: none; }
+/* ciò che si accende: curva a rimbalzo, 0,45–0,65 s, una volta sola */
+.gm-accende { animation: gm-accende var(--rd-durata-micro) var(--rd-curva-rimbalzo) both; }
+
+@keyframes gm-arrivo { from { opacity: 0; transform: translateY(8px); } }
+@keyframes gm-finestra-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes gm-accende { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes gm-luccichio { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes gm-giro { to { transform: rotate(360deg); } }
+@keyframes gm-pulsa { 50% { opacity: .4; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gm *, .gm *::before, .gm *::after { animation: none !important; transition-duration: 0s !important; }
+  .gm .gm-rotellina { animation: gm-pulsa 1.6s ease-in-out infinite !important; }
+  .gm-scheletro { background-image: none; }
+}
+
+</style>
+<style>
+/* solo impaginazione: colori, testi e componenti vengono dal kit (design system di Simone) */
+[hidden] { display: none !important; }
+.testa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rd-spazio-16) var(--rd-spazio-24); }
+.testa img { width: 126px; height: 40px; display: block; }
+.testa p { margin: 0; }
+.griglia { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rd-spazio-16); align-items: start; }
+.pila { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rd-spazio-16); min-width: 0; }
+@media (min-width: 1024px) {
+  .griglia { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: var(--rd-spazio-24); }
+  .lato { position: sticky; top: var(--rd-spazio-24); }
+}
+.blocco { padding: var(--rd-spazio-24); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rd-spazio-20); }
+@media (max-width: 559px) { .blocco { padding: var(--rd-spazio-16); } }
+.blocco > header p { margin: var(--rd-spazio-4) 0 0; }
+.campi { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--rd-spazio-20) var(--rd-spazio-16); }
+.largo { grid-column: 1 / -1; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rd-spazio-12); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+/* galleria: ogni foto è una scelta singola; scelta = bordo lime da 2, fondo tenue e spunta */
+.foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--rd-spazio-12); }
+.foto label { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--rd-spazio-8); padding: var(--rd-spazio-12) var(--rd-spazio-8); border-radius: var(--rd-raggio-lg); background: rgb(var(--rd-bg-default)); box-shadow: inset 0 0 0 1px rgb(var(--rd-border-default)); text-align: center; cursor: pointer; overflow-wrap: anywhere; transition: background-color var(--rd-durata-colore) var(--rd-curva-in-out); }
+.foto label:hover { background: rgb(var(--rd-bg-subtle)); }
+.foto label:has(:checked) { background: rgb(var(--rd-bg-brand-subtle)); box-shadow: inset 0 0 0 2px rgb(var(--rd-border-brand)); }
+.foto label:has(:focus-visible) { box-shadow: var(--rd-anello-focus); }
+.foto label:has(:disabled) { cursor: not-allowed; color: rgb(var(--rd-text-tertiary)); background: rgb(var(--rd-bg-disabled)); }
+.foto input { position: absolute; opacity: 0; pointer-events: none; }
+.foto .quadro { width: 64px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: var(--rd-raggio-sm); background: #fff; }
+.foto label:has(:disabled) .quadro, .foto .quadro--vuoto { background: none; }
+.foto .quadro img { width: 64px; height: 80px; display: block; }
+.foto .segno { position: absolute; top: var(--rd-spazio-8); right: var(--rd-spazio-8); display: none; }
+.foto label:has(:checked) .segno { display: inline-flex; }
+.foto .gm-scheletro--blocco { height: 132px; }
+#foto-stato:empty { display: none; }
+/* pulsanti: spunta, testo, link */
+.puls { display: grid; grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--rd-spazio-8) var(--rd-spazio-12); align-items: center; }
+.puls + .puls { margin-top: var(--rd-spazio-12); }
+.puls__testa { display: contents; }
+.stile { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgb(var(--rd-border-inverse)); background: rgb(var(--rd-bg-default)); }
+.stile--lime { background: rgb(var(--rd-bg-brand)); } .stile--scuro { background: rgb(var(--rd-bg-inverse)); }
+@media (max-width: 559px) { .puls { grid-template-columns: auto minmax(0, 1fr); } .puls .gm-campo[type=url] { grid-column: 2; } }
+details > summary { cursor: pointer; border-radius: var(--rd-raggio-sm); }
+details[open] > summary { margin-bottom: var(--rd-spazio-16); }
+/* la mail di esempio: sempre bianca, come nella posta */
+.mail { border: 1px solid rgb(var(--rd-border-default)); border-radius: var(--rd-raggio-lg); background: #fff; padding: var(--rd-spazio-24); overflow-x: auto; }
+.mail p { margin: 0 0 18px; font: 14px/20px Arial, Helvetica, sans-serif; color: rgb(var(--rd-text-primary)); }
+@media (max-width: 559px) { .mail { padding: var(--rd-spazio-16); } }
+.passi { margin: 0; padding-left: 20px; display: grid; gap: var(--rd-spazio-8); }
 </style>
 </head>
-<body>
-<header class="band"><div class="wrap">
+<body class="gm gm-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-copia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="13" rx="3.5"/><path d="M8 8V6.5A3.5 3.5 0 0 1 11.5 3h6A3.5 3.5 0 0 1 21 6.5v6a3.5 3.5 0 0 1-3.5 3.5H16"/></symbol>
+  <symbol id="i-codice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></symbol>
+  <symbol id="i-scarica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4 20h16"/></symbol>
+  <symbol id="i-spunta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-attenzione" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-successo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></symbol>
+  <symbol id="i-errore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m6 18 12-12"/></symbol>
+</defs></svg>
+
+<header class="gm-fascia"><div class="testa">
   <img src="logotipo.png" alt="GoMutuo">
-  <h1>Firma email</h1>
-  <p>Compila i campi, controlla l'anteprima, premi «Copia firma» e incollala nelle impostazioni della tua casella.</p>
+  <div>
+    <h1 class="gm-h4">Firma email</h1>
+    <p class="gm-body-s gm-secondario">Compila i dati, scegli la foto, copia la firma e incollala nella tua&nbsp;posta.</p>
+  </div>
 </div></header>
 
-<main class="wrap grid">
-  <form class="box form" id="f" autocomplete="off">
-    <h2>I tuoi dati</h2>
-    <label>Nome e cognome<input type="text" name="nome" value="" placeholder="Nome Cognome"></label>
-    <label>Ruolo<input type="text" name="ruolo" value="Consulente mutui"></label>
-    <label>Email<input type="email" name="email" value="" placeholder="nome@gomutuo.it"></label>
-    <label>Cellulare <span class="hint">facoltativo: vuoto, non compare</span><input type="tel" name="tel" value="" placeholder="+39 333 123 4567"></label>
-    <label>WhatsApp <span class="hint">di default il numero aziendale</span><input type="tel" name="wa" value="+39 351 868 1491"></label>
-    <label class="check"><input type="checkbox" name="anim" checked> Logo animato (GIF)</label>
-    <fieldset class="btns">
-      <legend>Foto <span class="hint">ritagliata nel parallelogramma del logo GoMutuo</span></legend>
-      <label class="check"><input type="checkbox" name="foto_on"> Mostra la foto</label>
-      <input type="file" id="foto_file" accept="image/*" aria-label="Scegli la foto">
-      <label>Posizione<select name="foto_pos"><option value="destra">A destra</option><option value="sinistra">A sinistra, al posto del logo Go</option></select></label>
-      <div class="duo">
-        <label>Zoom<input type="range" name="foto_zoom" min="100" max="250" value="100"></label>
-        <label>Inquadratura ↕<input type="range" name="foto_y" min="0" max="100" value="25"></label>
+<main class="gm-cornice griglia">
+  <form class="pila" id="f" autocomplete="off" novalidate>
+    <section class="gm-pannello blocco">
+      <header><h2 class="gm-h6">I tuoi dati</h2></header>
+      <div class="campi">
+        <div><label class="gm-etichetta" for="nome">Nome e cognome</label><input class="gm-campo" type="text" id="nome" name="nome" value="" placeholder="Nome Cognome" aria-describedby="nome-err"><div class="gm-errore" id="nome-err" hidden><svg aria-hidden="true"><use href="#i-errore"/></svg><span>Scrivi nome e cognome.</span></div></div>
+        <div><label class="gm-etichetta" for="ruolo">Ruolo</label><input class="gm-campo" type="text" id="ruolo" name="ruolo" value="Consulente mutui" placeholder="Consulente mutui"></div>
+        <div class="largo"><label class="gm-etichetta" for="email">Email</label><input class="gm-campo" type="email" id="email" name="email" value="" placeholder="nome@gomutuo.it" aria-describedby="email-err"><div class="gm-errore" id="email-err" hidden><svg aria-hidden="true"><use href="#i-errore"/></svg><span>Scrivi un'email completa, per esempio nome@gomutuo.it.</span></div></div>
+        <div><label class="gm-etichetta" for="tel">Cellulare</label><input class="gm-campo" type="tel" id="tel" name="tel" placeholder="+39 333 123 4567"><div class="gm-aiuto">Facoltativo: se è vuoto non compare.</div></div>
+        <div><label class="gm-etichetta" for="wa">WhatsApp</label><input class="gm-campo" type="tel" id="wa" name="wa" value="+39 351 868 1491" placeholder="+39 351 868 1491"><div class="gm-aiuto">Di partenza il numero aziendale.</div></div>
       </div>
-      <label>Indirizzo della foto <span class="hint" id="foto_hint">vuoto: si usa il file nella cartella delle immagini</span><input type="url" name="foto_url" placeholder="https://…"></label>
-      <button type="button" id="scaricafoto">Scarica la foto ritagliata</button>
-    </fieldset>
-    <fieldset class="btns">
-      <legend>Pulsanti <span class="hint">spunta quelli da mostrare; testo e link si cambiano a fianco</span></legend>
-      <div class="btnrow"><input type="checkbox" name="b1_on" checked aria-label="Mostra pulsante 1"><span class="sw" style="background:#DFFF51;border-color:#DFFF51" title="Lime"></span><input type="text" name="b1_txt" value="Simula il tuo mutuo →" aria-label="Testo pulsante 1"><input type="url" name="b1_url" value="https://www.gomutuo.it/simulazione-avanzata" aria-label="Link pulsante 1"></div>
-      <div class="btnrow"><input type="checkbox" name="b2_on" checked aria-label="Mostra pulsante 2"><span class="sw" style="background:#2A2A2C;border-color:#2A2A2C" title="Scuro"></span><input type="text" name="b2_txt" value="Scrivici su WhatsApp" aria-label="Testo pulsante 2"><input type="url" name="b2_url" value="https://wa.me/393518681491" aria-label="Link pulsante 2"></div>
-      <div class="btnrow"><input type="checkbox" name="b3_on" checked aria-label="Mostra pulsante 3"><span class="sw" title="Bordo"></span><input type="text" name="b3_txt" value="Guide al mutuo" aria-label="Testo pulsante 3"><input type="url" name="b3_url" value="https://blog.gomutuo.it/" aria-label="Link pulsante 3"></div>
-      <div class="btnrow"><input type="checkbox" name="b4_on" aria-label="Mostra pulsante 4"><span class="sw" title="Bordo"></span><input type="text" name="b4_txt" value="Prenota una consulenza" aria-label="Testo pulsante 4"><input type="url" name="b4_url" value="https://www.gomutuo.it/" aria-label="Link pulsante 4"></div>
-      <span class="hint">Sui link di gomutuo.it si aggiungono da soli i parametri UTM della firma.</span>
-    </fieldset>
-    <label class="check"><input type="checkbox" name="oam" checked> Riga OAM e badge di verifica</label>
-    <label>Indirizzo delle immagini <span class="hint">la cartella pubblica dove stanno i file di <code>assets/</code></span><input type="url" name="base" value="https://dario-rossi-gogo-credit.github.io/gomutuo-firma/"></label>
-  </form>
-
-  <div class="stack">
-    <section class="box">
-      <h2>Anteprima</h2>
-      <div class="stage">
-        <p class="mail">Buongiorno Marco,<br>le invio in allegato il riepilogo della simulazione. Resto a disposizione.<br><br>Un saluto,</p>
-        <div id="anteprima"></div>
-      </div>
-      <div class="actions">
-        <button type="button" class="primary" id="copia">Copia firma</button>
-        <button type="button" id="copiahtml">Copia codice HTML</button>
-        <button type="button" id="scarica">Scarica .html</button>
-      </div>
-      <div class="msg" id="msg" role="status"></div>
-      <div class="warnbox" id="avviso"></div>
     </section>
 
-    <section class="box how">
-      <h2>Come installarla</h2>
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" data-t="gmail">Gmail</button>
-        <button type="button" role="tab" aria-selected="false" data-t="outlook">Outlook</button>
-        <button type="button" role="tab" aria-selected="false" data-t="apple">Apple Mail</button>
+    <section class="gm-pannello blocco">
+      <header><h2 class="gm-h6" id="t-foto">La tua foto</h2><p class="gm-body-s gm-secondario">Se il nome coincide si sceglie da&nbsp;sola.</p></header>
+      <div class="foto" id="galleria" role="radiogroup" aria-labelledby="t-foto" aria-busy="true"></div>
+      <div id="foto-stato" role="status"></div>
+      <div class="fila" id="posizione" hidden>
+        <span class="gm-label-m" id="t-pos">Posizione</span>
+        <div class="gm-segmenti" role="group" aria-labelledby="t-pos">
+          <button class="gm-segmento" type="button" data-pos="destra" aria-pressed="true">A destra</button>
+          <button class="gm-segmento" type="button" data-pos="sinistra" aria-pressed="false">Al posto del logo Go</button>
+        </div>
       </div>
-      <div data-p="gmail"><ol>
-        <li>Premi <b>Copia firma</b>.</li>
-        <li>Gmail → rotella → <b>Visualizza tutte le impostazioni</b> → scheda Generali → <b>Firma</b> → Crea nuova.</li>
-        <li>Clic nel riquadro della firma, <b>⌘V</b> (Ctrl+V su Windows). Le immagini compaiono subito.</li>
-        <li>Sotto, in «Impostazioni predefinite firma», sceglila per i nuovi messaggi e le risposte. <b>Salva modifiche</b> in fondo alla pagina.</li>
+    </section>
+
+    <section class="gm-pannello blocco">
+      <header><h2 class="gm-h6">Pulsanti</h2><p class="gm-body-s gm-secondario">Spunta quelli da mostrare. Testo e link si cambiano a&nbsp;fianco.</p></header>
+      <fieldset aria-label="Pulsanti della firma">
+        <div class="puls">
+          <label class="gm-scelta" title="Stile: lime"><input type="checkbox" class="gm-spunta" name="b1_on" checked aria-label="Mostra il pulsante 1, stile lime"><span class="stile stile--lime" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b1_txt" value="Simula il tuo mutuo →" placeholder="Testo" aria-label="Testo del pulsante 1">
+          <input class="gm-campo" type="url" name="b1_url" value="https://www.gomutuo.it/simulazione-avanzata" placeholder="https://…" aria-label="Link del pulsante 1">
+        </div>
+        <div class="puls">
+          <label class="gm-scelta" title="Stile: scuro"><input type="checkbox" class="gm-spunta" name="b2_on" checked aria-label="Mostra il pulsante 2, stile scuro"><span class="stile stile--scuro" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b2_txt" value="Scrivici su WhatsApp" placeholder="Testo" aria-label="Testo del pulsante 2">
+          <input class="gm-campo" type="url" name="b2_url" value="https://wa.me/393518681491" placeholder="https://…" aria-label="Link del pulsante 2">
+        </div>
+        <div class="puls">
+          <label class="gm-scelta" title="Stile: bordo"><input type="checkbox" class="gm-spunta" name="b3_on" checked aria-label="Mostra il pulsante 3, stile bordo"><span class="stile stile--bordo" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b3_txt" value="Guide al mutuo" placeholder="Testo" aria-label="Testo del pulsante 3">
+          <input class="gm-campo" type="url" name="b3_url" value="https://blog.gomutuo.it/" placeholder="https://…" aria-label="Link del pulsante 3">
+        </div>
+        <div class="puls">
+          <label class="gm-scelta" title="Stile: bordo"><input type="checkbox" class="gm-spunta" name="b4_on" aria-label="Mostra il pulsante 4, stile bordo"><span class="stile stile--bordo" aria-hidden="true"></span></label>
+          <input class="gm-campo" type="text" name="b4_txt" value="Prenota una consulenza" placeholder="Testo" aria-label="Testo del pulsante 4">
+          <input class="gm-campo" type="url" name="b4_url" value="https://www.gomutuo.it/" placeholder="https://…" aria-label="Link del pulsante 4">
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="gm-pannello blocco">
+      <header><h2 class="gm-h6">Altre opzioni</h2></header>
+      <div class="pila">
+        <label class="gm-scelta"><input type="checkbox" role="switch" class="gm-interruttore" name="anim" checked>Logo animato</label>
+        <label class="gm-scelta"><input type="checkbox" role="switch" class="gm-interruttore" name="oam" checked>Riga OAM e badge di verifica</label>
+      </div>
+      <details>
+        <summary class="gm-label-m">Impostazioni avanzate</summary>
+        <div class="campi">
+          <div class="largo"><label class="gm-etichetta" for="foto_url">Indirizzo di un'altra foto</label><input class="gm-campo" type="url" id="foto_url" name="foto_url" placeholder="https://…"><div class="gm-aiuto">Vale al posto di quella scelta nell'elenco. Deve essere già ritagliata, 176 × 220.</div></div>
+          <div class="largo"><label class="gm-etichetta" for="base">Cartella delle immagini</label><input class="gm-campo" type="url" id="base" name="base" value="https://dario-rossi-gogo-credit.github.io/gomutuo-firma/" placeholder="https://…"><div class="gm-aiuto">L'indirizzo pubblico di logo, icone e foto. Non serve cambiarlo.</div></div>
+        </div>
+      </details>
+    </section>
+  </form>
+
+  <div class="pila lato">
+    <section class="gm-pannello gm-pannello--forte blocco">
+      <header><h2 class="gm-h6">Anteprima</h2></header>
+      <div class="mail">
+        <p>Buongiorno Marco,<br>le invio in allegato il riepilogo della simulazione. Resto a disposizione.<br><br>Un saluto,</p>
+        <div id="anteprima"></div>
+      </div>
+      <div class="gm-avviso gm-avviso--errore" id="lunga" hidden><svg aria-hidden="true"><use href="#i-errore"/></svg><div><strong>La firma è troppo lunga per Gmail</strong>Togli un pulsante o accorcia i link: il limite è 10.000 caratteri.</div></div>
+      <div class="fila">
+        <button type="button" class="gm-btn gm-btn--primario" id="copia"><svg aria-hidden="true"><use href="#i-copia"/></svg>Copia la firma</button>
+        <button type="button" class="gm-btn gm-btn--terziario" id="copiahtml"><svg aria-hidden="true"><use href="#i-codice"/></svg>Copia il codice</button>
+        <button type="button" class="gm-btn gm-btn--terziario" id="scarica"><svg aria-hidden="true"><use href="#i-scarica"/></svg>Scarica il file</button>
+      </div>
+    </section>
+
+    <section class="gm-pannello blocco">
+      <header><h2 class="gm-h6">Come installarla</h2></header>
+      <div class="gm-linguette" role="tablist" aria-label="Programma di posta">
+        <button type="button" class="gm-linguetta" role="tab" id="l-gmail" aria-controls="p-gmail" aria-selected="true">Gmail</button>
+        <button type="button" class="gm-linguetta" role="tab" id="l-outlook" aria-controls="p-outlook" aria-selected="false" tabindex="-1">Outlook</button>
+        <button type="button" class="gm-linguetta" role="tab" id="l-apple" aria-controls="p-apple" aria-selected="false" tabindex="-1">Apple Mail</button>
+      </div>
+      <div role="tabpanel" id="p-gmail" aria-labelledby="l-gmail"><ol class="passi">
+        <li>Premi <b>Copia la firma</b>.</li>
+        <li>In Gmail apri la rotella → <b>Visualizza tutte le impostazioni</b> → scheda Generali → <b>Firma</b> → Crea nuova.</li>
+        <li>Clicca nel riquadro della firma e incolla con <b>⌘V</b> (Ctrl+V su Windows).</li>
+        <li>In «Impostazioni predefinite firma» sceglila per i nuovi messaggi e per le risposte, poi <b>Salva modifiche</b> in fondo alla pagina.</li>
       </ol></div>
-      <div data-p="outlook" hidden><ol>
-        <li>Premi <b>Copia firma</b>.</li>
+      <div role="tabpanel" id="p-outlook" aria-labelledby="l-outlook" hidden><ol class="passi">
+        <li>Premi <b>Copia la firma</b>.</li>
         <li>Outlook web o nuovo Outlook: Impostazioni → Account → <b>Firme</b> → Nuova firma. Outlook classico: File → Opzioni → Posta → Firme.</li>
-        <li>Incolla nel riquadro e salva; impostala come predefinita per nuovi messaggi e risposte.</li>
-        <li>Outlook classico per Windows mostra solo il primo fotogramma delle GIF: per questo il primo fotogramma è sempre il logo completo.</li>
+        <li>Incolla nel riquadro, salva e impostala per i nuovi messaggi e per le risposte.</li>
+        <li>Outlook classico per Windows non anima il logo: mostra la versione ferma.</li>
       </ol></div>
-      <div data-p="apple" hidden><ol>
-        <li>Premi <b>Copia firma</b>.</li>
-        <li>Mail → Impostazioni → <b>Firme</b> → «+» sull'account → scrivi un nome.</li>
-        <li><b>Togli la spunta</b> a «Usa sempre il mio font di default», poi incolla nel riquadro a destra.</li>
-        <li>Se le immagini appaiono come punti di domanda chiudi e riapri Mail: le scarica alla prima apertura.</li>
+      <div role="tabpanel" id="p-apple" aria-labelledby="l-apple" hidden><ol class="passi">
+        <li>Premi <b>Copia la firma</b>.</li>
+        <li>Mail → Impostazioni → <b>Firme</b> → «+» sul tuo account.</li>
+        <li>Togli la spunta a «Usa sempre il mio font di default» e incolla nel riquadro a destra.</li>
+        <li>Se le immagini non compaiono, chiudi e riapri Mail.</li>
       </ol></div>
-      <table>
-        <tr><th>Come funziona</th><th>Perché</th></tr>
-        <tr><td>Tabelle HTML con stili in linea, nessun CSS esterno, nessuno script</td><td>È l'unico HTML che Gmail, Outlook e Apple Mail lasciano passare intatto: niente filtri anti-spam</td></tr>
-        <tr><td>Animazione = GIF ospitata su gomutuo.it</td><td>Nei client email non gira codice: si muove solo un'immagine animata. Dominio aziendale = immagini mostrate e buona reputazione</td></tr>
-        <tr><td>Immagini a doppia risoluzione, mostrate a metà</td><td>Nitide sugli schermi Retina e sui telefoni</td></tr>
-        <tr><td>Primo fotogramma = logo completo</td><td>Outlook per Windows mostra solo quello</td></tr>
-        <tr><td>Link con <code>utm_source=firma_email</code></td><td>I clic dalle firme si leggono nelle analisi delle lead, per persona (<code>utm_content</code>)</td></tr>
-        <tr><td>Nessun pixel di tracciamento</td><td>Non peggiora la consegna delle email</td></tr>
-      </table>
     </section>
   </div>
 </main>
@@ -162,10 +891,15 @@ const OAM_URL = 'https://www.organismo-am.it/b/0/14793670960/2e363f57-8edc-4ad8-
 const FONT = "'Plus Jakarta Sans',Arial,Helvetica,sans-serif";
 const INK = '#2A2A2C', MUTE = '#6B6D66', LIME = '#DFFF51', LINE = '#E3E5DA';
 
+// le foto le carica Dario nella cartella foto/ del repository: l'elenco si legge da lì, senza ripubblicare la pagina
+const ELENCO_FOTO = 'https://api.github.com/repos/dario-rossi-gogo-credit/gomutuo-firma/contents/foto';
+const FOTO = {w: 88, h: 110};
+
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const cifre = s => String(s||'').replace(/[^\d+]/g,'');
 
+let posizione = 'destra', sceltaMano = false;
 function dati(){
   const d = Object.fromEntries(new FormData(form));
   ['anim','oam'].forEach(k => d[k] = form.elements[k].checked);
@@ -173,44 +907,11 @@ function dati(){
   const STILI = [[LIME, INK, LIME], [INK, '#FFFFFF', INK], ['#FFFFFF', INK, INK], ['#FFFFFF', INK, INK]];
   d.btn = [1,2,3,4].map((n, i) => ({on: form.elements['b'+n+'_on'].checked, txt: (d['b'+n+'_txt']||'').trim(), url: link(d['b'+n+'_url']), stile: STILI[i]}))
     .filter(b => b.on && b.txt && b.url);
-  let b = (d.base||'').trim(); if (b && !b.endsWith('/')) b += '/';
-  d.base = b;
-  // foto: compare se spuntata e se c'è un'immagine caricata o un indirizzo scritto a mano
-  d.fotoFile = 'foto_' + (slug(d.nome) || 'gomutuo') + '.png';
-  d.fotoUrl = link(d.foto_url) || (b + d.fotoFile);
-  d.foto = form.elements.foto_on.checked && !!(fotoData || link(d.foto_url));
+  d.base = (d.base||'').trim(); if (d.base && !d.base.endsWith('/')) d.base += '/';
+  d.nome = d.nome.trim(); d.email = d.email.trim();
+  d.fotoUrl = link(d.foto_url) || (d.foto ? d.base + 'foto/' + encodeURIComponent(d.foto) : '');
+  d.foto = !!d.fotoUrl; d.foto_pos = posizione;
   return d;
-}
-
-/* Foto nel parallelogramma del logo (stessa pendenza: 0,112 dell'altezza), con un'eco lime spostata in basso a destra.
-   I client email non sanno ritagliare con il CSS: la forma si «stampa» nell'immagine, su fondo bianco, a 2x. */
-const FOTO = {w: 88, h: 110, pw: 82, ph: 104, off: 6, pend: .112};
-let fotoImg = null, fotoData = '';
-function disegnaFoto(){
-  if (!fotoImg) { fotoData = ''; return; }
-  const k = 2, c = document.createElement('canvas'); c.width = FOTO.w * k; c.height = FOTO.h * k;
-  const g = c.getContext('2d');
-  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, c.width, c.height);
-  const pw = FOTO.pw * k, ph = FOTO.ph * k, s = ph * FOTO.pend, o = FOTO.off * k;
-  const forma = (x, y) => { g.beginPath(); g.moveTo(x + s, y); g.lineTo(x + pw, y); g.lineTo(x + pw - s, y + ph); g.lineTo(x, y + ph); g.closePath(); };
-  forma(o, o); g.fillStyle = LIME; g.fill();
-  g.save(); forma(0, 0); g.clip();
-  const zoom = +form.elements.foto_zoom.value / 100, v = +form.elements.foto_y.value / 100;
-  const sc = Math.max(pw / fotoImg.naturalWidth, ph / fotoImg.naturalHeight) * zoom;
-  const w = fotoImg.naturalWidth * sc, h = fotoImg.naturalHeight * sc;
-  g.drawImage(fotoImg, (pw - w) / 2, (ph - h) * v, w, h);
-  g.restore();
-  fotoData = c.toDataURL('image/png');
-}
-function caricaFoto(file){
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = () => { const im = new Image(); im.onload = () => { fotoImg = im; form.elements.foto_on.checked = true; disegnaFoto(); aggiorna(); }; im.src = r.result; };
-  r.readAsDataURL(file);
-}
-function scaricaFoto(){
-  if (!fotoData) { avvisa('Prima scegli una foto.'); return; }
-  const a = document.createElement('a'); a.href = fotoData; a.download = dati().fotoFile; a.click();
 }
 
 // link scritto a mano: «gomutuo.it/x» diventa https://gomutuo.it/x; tel:, mailto: e https restano come sono
@@ -230,10 +931,8 @@ function utm(url, d){
 }
 
 /* La firma: solo tabelle e stili in linea (regole dei client email). base = cartella delle immagini. */
-function firma(d, base, anteprima = false){
-  // la foto non sta in assets/: in anteprima è l'immagine ritagliata qui, nella firma vera il suo indirizzo pubblico
-  const fotoSrc = anteprima && fotoData ? fotoData : d.fotoUrl;
-  const fotoImgTag = `<img src="${esc(fotoSrc)}" width="${FOTO.w}" height="${FOTO.h}" alt="${esc(d.nome)}" style="display:block;border:0;outline:none;text-decoration:none;">`;
+function firma(d, base){
+  const fotoImgTag = `<img src="${esc(d.fotoUrl)}" width="${FOTO.w}" height="${FOTO.h}" alt="${esc(d.nome)}" style="display:block;border:0;outline:none;text-decoration:none;">`;
   const fotoDx = d.foto && d.foto_pos !== 'sinistra', fotoSx = d.foto && d.foto_pos === 'sinistra';
   const cols = 3;
   const img =(f, w, h, alt, extra='') => `<img src="${base}${f}" width="${w}" height="${h}" alt="${esc(alt)}" style="display:block;border:0;outline:none;text-decoration:none;${extra}">`;
@@ -280,60 +979,124 @@ function firma(d, base, anteprima = false){
 </table>`;
 }
 
+/* ---------- galleria delle foto ---------- */
+const nomeDa = file => file.replace(/\.png$/i,'').split(/[_\s-]+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join(' ');
+const tessera = (file, nome) => `<label><input type="radio" name="foto" value="${esc(file)}">
+  <span class="quadro${file ? '' : ' quadro--vuoto'}">${file ? `<img src="${esc(dati().base)}foto/${encodeURIComponent(file)}" alt="">` : '<span class="gm-tondo"><svg aria-hidden="true"><use href="#i-no"/></svg></span>'}</span>
+  <span class="gm-body-xs">${esc(nome)}</span><span class="segno gm-tondo gm-tondo--24 gm-tondo--brand"><svg aria-hidden="true"><use href="#i-spunta"/></svg></span></label>`;
+async function caricaElenco(){
+  const g = $('#galleria'), st = $('#foto-stato');
+  g.setAttribute('aria-busy', 'true'); st.innerHTML = '';
+  g.innerHTML = '<span class="gm-scheletro gm-scheletro--blocco"></span>'.repeat(4);
+  let file = [];
+  try {
+    const r = await fetch(ELENCO_FOTO, {headers: {Accept: 'application/vnd.github+json'}});
+    if (!r.ok && r.status !== 404) throw new Error(r.status);   // 404: la cartella non c'è ancora
+    if (r.ok) file = (await r.json()).filter(f => f.type === 'file' && /\.png$/i.test(f.name)).map(f => f.name);
+    if (!file.length) st.innerHTML = '<p class="gm-body-s gm-secondario" style="margin:0">Non ci sono ancora foto. La firma funziona anche senza: per aggiungere la tua, mandala a&nbsp;Dario.</p>';
+  } catch(e) {
+    st.innerHTML = '<div class="gm-avviso gm-avviso--errore"><svg aria-hidden="true"><use href="#i-errore"/></svg><div><strong>L\'elenco delle foto non si è caricato</strong>Controlla la connessione e riprova. Se non basta, aspetta qualche minuto.<br><button type="button" class="gm-btn gm-btn--s" id="riprova" style="margin-top:12px">Riprova</button></div></div>';
+    $('#riprova').onclick = caricaElenco;
+  }
+  g.innerHTML = tessera('', 'Nessuna foto') + file.map(f => tessera(f, nomeDa(f))).join('');
+  g.setAttribute('aria-busy', 'false');
+  g.querySelector('input').checked = true;
+  // appena caricata su GitHub la foto è in elenco ma non ancora online: finché non si vede non si può scegliere
+  g.querySelectorAll('img').forEach(im => im.onerror = () => {
+    const l = im.closest('label'), i = l.querySelector('input');
+    if (i.checked) { g.querySelector('input').checked = true; sceltaMano = false; }
+    i.disabled = true; im.replaceWith(Object.assign(document.createElement('span'), {className: 'gm-body-xs', textContent: 'Online fra poco'}));
+    aggiorna();
+  });
+  abbina(); aggiorna();
+}
+// la foto col nome della persona si sceglie da sola, finché non se ne sceglie una a mano
+function abbina(){
+  if (sceltaMano) return;
+  const mio = slug(form.elements.nome.value);
+  const tutte = [...document.querySelectorAll('#galleria input')]; if (!tutte.length) return;
+  (tutte.find(i => i.value && !i.disabled && slug(i.value.replace(/\.png$/i,'')) === mio) || tutte[0]).checked = true;
+}
+
 function locale(){ return location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname); }
 
 function aggiorna(){
   const d = dati();
   // In anteprima, aperta dal disco o da localhost, le immagini arrivano dalla cartella assets/ accanto a questa pagina.
-  $('#anteprima').innerHTML = firma(d, locale() ? 'assets/' : d.base, true);
-  const html = firma(d, d.base);
-  $('#avviso').innerHTML = `<b>Prima di installarla:</b> le immagini devono stare online in <code>${esc(d.base)}</code> (i file della cartella <code>assets/</code>). Finché non ci sono, nelle email si vedono riquadri vuoti. Codice: ${html.length.toLocaleString('it-IT')} caratteri su 10.000 ammessi da Gmail.`
-    + (d.foto && !link(d.foto_url) ? `<br><b>Foto:</b> scarica la foto ritagliata e mettila online come <code>${esc(d.fotoUrl)}</code>, oppure scrivi tu l'indirizzo dove l'hai caricata.` : '');
-  $('#foto_hint').textContent = 'vuoto: ' + d.fotoFile + ' nella cartella delle immagini';
+  $('#anteprima').innerHTML = firma({...d, nome: d.nome || 'Nome Cognome'}, d.base);
+  $('#lunga').hidden = firma(d, d.base).length <= 10000;
+  $('#posizione').hidden = !d.foto;
+}
+
+// prima di copiare: nome ed email ci devono essere
+function controlla(){
+  const d = dati(), ko = [];
+  const segna = (id, male) => { $('#'+id).toggleAttribute('aria-invalid', false); if (male) { $('#'+id).setAttribute('aria-invalid', 'true'); ko.push(id); } $('#'+id+'-err').hidden = !male; };
+  segna('nome', !d.nome); segna('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email));
+  if (ko.length) { $('#'+ko[0]).focus(); avvisa('Manca qualcosa', 'Completa i campi segnati in rosso e copia di nuovo.', 'errore'); return null; }
+  return d;
 }
 
 /* Copia: prima un evento «copy» sincrono dentro il clic (Chrome, Safari, Firefox, anche aperto come file),
    che mette negli appunti esattamente questo HTML, senza stili della pagina; se non va, l'API moderna degli appunti. */
-function copiaNegliAppunti(html, testo, okMsg){
+function copiaNegliAppunti(html, testo, ...ok){
   let fatto = false;
   const h = e => { if (html) e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', testo); e.preventDefault(); fatto = true; };
   document.addEventListener('copy', h);
   try { document.execCommand('copy'); } catch(e) {}
   document.removeEventListener('copy', h);
-  if (fatto) { avvisa(okMsg); return; }
-  const item = html ? [new ClipboardItem({'text/html': new Blob([html],{type:'text/html'}), 'text/plain': new Blob([testo],{type:'text/plain'})})] : null;
-  (item ? navigator.clipboard.write(item) : navigator.clipboard.writeText(testo))
-    .then(() => avvisa(okMsg))
-    .catch(() => avvisa('Copia non riuscita: usa «Scarica .html», aprilo e copia la firma da lì.'));
+  if (fatto) { avvisa(...ok); return; }
+  const no = () => avvisa('Copia non riuscita', 'Usa «Scarica il file», aprilo e copia la firma da lì.', 'errore');
+  try {
+    (html ? navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html],{type:'text/html'}), 'text/plain': new Blob([testo],{type:'text/plain'})})]) : navigator.clipboard.writeText(testo))
+      .then(() => avvisa(...ok), no);
+  } catch(e) { no(); }
 }
 function copiaRich(){
-  const d = dati(), html = firma(d, d.base);
+  const d = controlla(); if (!d) return;
   const testo = [d.nome, [d.ruolo,'GoMutuo'].filter(Boolean).join(' · '), d.tel, d.email, d.wa && ('WhatsApp '+d.wa), 'gomutuo.it'].filter(Boolean).join('\n');
-  copiaNegliAppunti(html, testo, 'Firma copiata: incollala nelle impostazioni della tua casella.');
+  copiaNegliAppunti(firma(d, d.base), testo, 'Firma copiata', 'Ora incollala nelle impostazioni della tua posta.');
 }
 function copiaHtml(){
-  const d = dati();
-  copiaNegliAppunti('', firma(d, d.base), 'Codice HTML copiato.');
+  const d = controlla(); if (!d) return;
+  copiaNegliAppunti('', firma(d, d.base), 'Codice copiato', 'È l\'HTML della firma, per chi lo deve incollare a mano.');
 }
 function scarica(){
-  const d = dati();
+  const d = controlla(); if (!d) return;
   const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Firma ${esc(d.nome)}</title></head><body style="margin:24px;background:#fff">${firma(d, d.base)}</body></html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([doc],{type:'text/html'}));
   a.download = 'firma_' + (slug(d.nome)||'gomutuo') + '.html'; a.click(); URL.revokeObjectURL(a.href);
+  avvisa('File scaricato', 'Aprilo nel browser per copiare la firma.');
 }
-function avvisa(t){ const m=$('#msg'); m.textContent=t; clearTimeout(avvisa.t); avvisa.t=setTimeout(()=>m.textContent='',4000); }
+function avvisa(titolo, testo, tono = 'successo'){
+  $('.gm-toast')?.remove();
+  const t = document.createElement('div'); t.className = 'gm-toast gm-toast--fisso gm-entra'; t.setAttribute('role', tono === 'errore' ? 'alert' : 'status');
+  t.innerHTML = `<span class="gm-tondo gm-tondo--32 gm-tondo--${tono}"><svg aria-hidden="true"><use href="#i-${tono}"/></svg></span><div class="gm-toast__testo"><strong>${esc(titolo)}</strong>${esc(testo)}</div>`;
+  document.body.append(t); clearTimeout(avvisa.t); avvisa.t = setTimeout(() => t.remove(), 6000);
+}
 
-form.addEventListener('input', e => { if (/^foto_(zoom|y)$/.test(e.target.name)) disegnaFoto(); aggiorna(); });
-$('#foto_file').addEventListener('change', e => caricaFoto(e.target.files[0]));
-$('#scaricafoto').onclick = scaricaFoto;
-$('#copia').onclick = copiaRich; $('#copiahtml').onclick = copiaHtml; $('#scarica').onclick = scarica;
-document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x===b));
-  document.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== b.dataset.t);
+form.addEventListener('input', e => {
+  const n = e.target.name;
+  if (n === 'foto') sceltaMano = true;
+  if (n === 'nome') abbina();
+  if ((n === 'nome' || n === 'email') && e.target.hasAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); $('#'+n+'-err').hidden = true; }
+  aggiorna();
 });
-aggiorna();
+form.elements.base.addEventListener('change', caricaElenco);
+form.addEventListener('submit', e => e.preventDefault());
+document.querySelectorAll('[data-pos]').forEach(b => b.onclick = () => {
+  posizione = b.dataset.pos; document.querySelectorAll('[data-pos]').forEach(x => x.setAttribute('aria-pressed', x === b)); aggiorna();
+});
+$('#copia').onclick = copiaRich; $('#copiahtml').onclick = copiaHtml; $('#scarica').onclick = scarica;
+const linguette = [...document.querySelectorAll('[role=tab]')];
+const apri = b => linguette.forEach(x => { const si = x === b; x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !si; });
+linguette.forEach((b, i) => {
+  b.onclick = () => apri(b);
+  b.onkeydown = e => { const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!k) return; const n = linguette[(i + k + linguette.length) % linguette.length]; apri(n); n.focus(); };
+});
 // generatore.html#solo: solo la firma su bianco (per le immagini di anteprima)
-if (location.hash === '#solo') { document.body.style.cssText = 'margin:0;padding:24px;background:#fff'; document.body.innerHTML = firma(dati(), dati().base, true); }
+if (location.hash === '#solo') { document.body.style.cssText = 'background:#fff;padding:24px;margin:0;display:block'; document.body.innerHTML = firma(dati(), dati().base); }
+else { aggiorna(); caricaElenco(); }
 </script>
 </body>
 </html>
